@@ -189,7 +189,7 @@ Judge the PRD artifact against ${TEAMAI_SCORER_DIR}/rubric.md and ${TEAMAI_SCORE
 - 源摘要：[Benchmark、Dashboard、用量上报与评分器指南摘要](../sources/teamai-measurement-guides-summary.md) · [默认工作流与默认评分器契约摘要](../sources/teamai-workflows-and-scorers-defaults.md) · [Git 原生记忆与团队智能平台历史设计稿摘要](../sources/teamai-memory-and-intelligence-designs.md)
 - 核心概念：[Workflow-First、默认评分器与自改进闭环](../concepts/workflow-scorer-self-improvement-loop.md) · [分层分发、作用域与版本固定](../concepts/layered-distribution-and-scopes.md) · [Git 原生团队记忆、Recall 排序与代码知识图谱](../concepts/git-native-memory-and-recall.md)
 - 实体与模式：[TeamAI 多工具适配生态](../entities/teamai-agent-ecosystem.md) · [执行态 TeamWiki 与规范态 OKF 知识卷的事实边界](../patterns/teamai-vs-okf-vault-boundaries.md)
-- 顶层综合：[TeamAI 架构全景综合与开放论题审计](teamai-architecture-synthesis.md)
+- 顶层综合：[TeamAI 架构全景综合与开放论题审计](teamai-architecture-synthesis.md) · [TeamAI 权限治理与安全边界](teamai-permissions-and-security-boundaries.md)
 
 [^teamai-benchmarks]: TeamAI Benchmarks Guide (`raw/teamai-guide-benchmarks.md`).
 [^teamai-dashboard]: TeamAI Dashboard Guide (`raw/teamai-guide-dashboard.md`).

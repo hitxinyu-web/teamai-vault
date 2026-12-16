@@ -72,5 +72,6 @@ sequenceDiagram
 - 核心概念：[Workflow-First、默认评分器与自改进闭环](workflow-scorer-self-improvement-loop.md) · [分层分发、作用域与版本固定](layered-distribution-and-scopes.md)
 - 实体档案：[TeamAI 多工具适配生态](../entities/teamai-agent-ecosystem.md)
 - 工程模式：[锁文件、诊断修复与安全卸载排坑](../patterns/lock-uninstall-and-troubleshooting.md)
+- 顶层综合：[TeamAI 权限治理与安全边界](../synthesis/teamai-permissions-and-security-boundaries.md)
 
 [^teamai-runtime-protocol]: TeamAI Step Runtime Protocol Guide (`raw/teamai-guide-runtime-protocol.md`).

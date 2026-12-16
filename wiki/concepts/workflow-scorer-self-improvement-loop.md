@@ -77,7 +77,7 @@ flowchart TD
 
 - 源摘要：[默认工作流与默认评分器契约摘要](../sources/teamai-workflows-and-scorers-defaults.md) · [Benchmark、Dashboard、用量上报与评分器指南摘要](../sources/teamai-measurement-guides-summary.md) · [TeamAI CLI 工程契约与架构红线摘要 (AGENTS.md)](../sources/teamai-engineering-contract.md)
 - 核心概念：[步骤运行时协议 v1](step-runtime-protocol.md) · [Git 原生团队记忆、Recall 排序与代码知识图谱](git-native-memory-and-recall.md)
-- 顶层综合：[TeamAI 架构全景综合与开放论题审计](../synthesis/teamai-architecture-synthesis.md) · [TeamAI 组织提效量化与多角色基线建立指南](../synthesis/teamai-effectiveness-measurement-and-baseline.md)
+- 顶层综合：[TeamAI 架构全景综合与开放论题审计](../synthesis/teamai-architecture-synthesis.md) · [TeamAI 组织提效量化与多角色基线建立指南](../synthesis/teamai-effectiveness-measurement-and-baseline.md) · [TeamAI 权限治理与安全边界](../synthesis/teamai-permissions-and-security-boundaries.md)
 
 [^teamai-agents-md]: TeamAI CLI `AGENTS.md` (`raw/teamai-AGENTS.md`).
 [^teamai-workflows-readme]: TeamAI Default Workflows README (`raw/teamai-workflows-README.md`).
