@@ -77,7 +77,7 @@ flowchart LR
 - 源摘要：[Git 原生记忆与团队智能平台历史设计稿摘要](../sources/teamai-memory-and-intelligence-designs.md)
 - 核心概念：[TeamAI 三层能力体系与双通道流转](three-layer-teamai-architecture.md) · [Workflow-First、默认评分器与自改进闭环](workflow-scorer-self-improvement-loop.md)
 - 工程模式：[执行态 TeamWiki 与规范态 OKF 知识卷边界](../patterns/teamai-vs-okf-vault-boundaries.md)
-- 顶层综合：[TeamWiki 实操速查与 Google Knowledge Compiler Wiki 全维度对比](../synthesis/teamwiki-usage-and-kc-comparison.md) · [TeamAI 架构全景综合与开放论题审计](../synthesis/teamai-architecture-synthesis.md)
+- 顶层综合：[TeamWiki 全生命周期实操与 CLI 速查指南](../synthesis/teamwiki-usage-and-cli-reference.md) · [TeamAI 架构全景综合与开放论题审计](../synthesis/teamai-architecture-synthesis.md)
 
 [^teamai-knowledge]: TeamAI Team Context Guide (`raw/teamai-guide-knowledge.md`).
 [^design-git-native-memory]: Git-Native Memory System Design (`raw/teamai-design-git-native-memory.md`).

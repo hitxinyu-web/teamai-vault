@@ -24,7 +24,7 @@
 7. **组织提效量化与三角色基线**：[TeamAI 组织提效量化与多角色基线建立指南](wiki/synthesis/teamai-effectiveness-measurement-and-baseline.md)
 8. **多工具落地避坑**：[多工具投递路径、Hook 等待预算与常见边界](wiki/patterns/multi-tool-delivery-and-hook-boundaries.md)
 9. **运维诊断与安全卸载**：[锁文件、诊断修复与安全卸载排坑](wiki/patterns/lock-uninstall-and-troubleshooting.md)
-10. **TeamWiki 实操与防双脑冲突边界**：[执行态 TeamWiki 与规范态 OKF 知识卷的事实边界](wiki/patterns/teamai-vs-okf-vault-boundaries.md) · [TeamWiki 实操速查与 Google Knowledge Compiler Wiki 全维度对比](wiki/synthesis/teamwiki-usage-and-kc-comparison.md)
+10. **TeamWiki 实操与防双脑冲突边界**：[执行态 TeamWiki 与规范态 OKF 知识卷：受众、对比与事实边界](wiki/patterns/teamai-vs-okf-vault-boundaries.md) · [TeamWiki 全生命周期实操与 CLI 速查指南](wiki/synthesis/teamwiki-usage-and-cli-reference.md)
 11. **上游工程红线**：[TeamAI CLI 工程契约与架构红线摘要 (AGENTS.md)](wiki/sources/teamai-engineering-contract.md)
 
 ### 🟣 L3 · 专家级原理与架构演进层（按需深研）

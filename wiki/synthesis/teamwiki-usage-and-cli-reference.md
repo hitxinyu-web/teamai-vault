@@ -1,7 +1,7 @@
 ---
-title: "TeamWiki 实操速查与 Google Knowledge Compiler Wiki 全维度对比"
+title: "TeamWiki 全生命周期实操与 CLI 速查指南"
 type: synthesis
-description: "系统梳理 teamai-cli v0.22.0 TeamWiki 的定位、目录契约、全生命周期 CLI 实操速查与排坑约束，并与 Google Knowledge Compiler 编译出的 OKF v0.3 Wiki 进行全维度对比与协同分工设计。"
+description: "系统梳理 teamai-cli v0.22.0 TeamWiki 的 Layer 2 定位、目录契约、图谱边语义、四阶段全生命周期 CLI 实操速查（import / codebase / recall / ci extract-mr / dashboard）与常见排坑约束。"
 created: "2026-12-16"
 updated: "2026-12-16"
 tags:
@@ -25,10 +25,10 @@ sources:
   - id: design-git-native-memory
     resource: "/raw/teamai-design-git-native-memory.md"
     title: "Git-Native Memory System Design"
-generated: { by: "knowledge-compiler/antigravity", at: "2026-12-16T09:25:00Z" }
+generated: { by: "knowledge-compiler/antigravity", at: "2026-12-16T10:05:00Z" }
 aliases:
-  - "TeamWiki Usage & KC Comparison"
-  - "TeamWiki vs Google KC Wiki"
+  - "TeamWiki Usage & CLI Reference"
+  - "TeamWiki 实操速查"
 x-kc-extends:
   - "/wiki/concepts/git-native-memory-and-recall.md"
   - "/wiki/patterns/teamai-vs-okf-vault-boundaries.md"
@@ -37,34 +37,23 @@ x-kc-complements:
   - "/wiki/synthesis/teamai-architecture-synthesis.md"
 ---
 
-# 🔬 TeamWiki 实操速查与 Google Knowledge Compiler Wiki 全维度对比
+# 🔬 TeamWiki 全生命周期实操与 CLI 速查指南
 
 ## TL;DR
 - **TeamWiki 定位**：TeamWiki 是 `teamai-cli v0.22.0` **Layer 2（Team Context，beta）** 的代码知识图谱目录（`<团队仓库>/teamwiki/`），存放在团队仓库保护主干中，与 `learnings/`、`docs/` 一起由 `teamai recall` 联合检索。[^teamai-knowledge][^teamai-overview]
 - **四阶段 CLI 闭环**：全生命周期由 `teamai import`（导入源码骨架 + AI 深度加工）→ `teamai codebase`（检查 / 补全 / 对齐 / 体检）→ `teamai recall enable && teamai pull && teamai recall`（本机增量 BM25 建索引与检索）→ `teamai ci extract-mr --mode write`（MR 合入后 CI 增量同步）构成。[^teamai-knowledge]
-- **与 Google KC Wiki 的本质差异**：TeamWiki 是面向代码仓与编码现场的**执行态代码地图**（围绕源码新鲜度与召回采纳率运转）；Google Knowledge Compiler (v1.4.3) 编译出的 OKF v0.3 Wiki 是面向组织长程认知的**规范态权威知识编译器**（围绕不可变 `raw/`、认识论边 `x-kc-*`、单调人工信任与全局三态扫改运转）。[^teamai-knowledge][^design-git-native-memory]
-- **单一权威协同原则**：组织同时使用时应按事实类别划定单一权威（代码结构与高频执行资产归 `teamai` 仓库，跨源架构与人审结论归 OKF 知识卷），通过高置信度 `learnings/` 晋升投影与 `--patterns-path` 联邦检索协同，彻底避免双脑冲突。
+- **关键运维护栏**：同一 `teamwiki/` 目标目录有并发导入互斥锁（暂停待 `resume` 的运行仍持锁）；`TEAMAI_RECALL_DISABLED=1` 会在 `pull` 时删除同作用域所有 shell 共用的 recall 文件；`Source freshness: current` 与 Recall 置信度（`0–1`）均**不**代表知识内容本身正确。[^teamai-knowledge]
+- **受众定位与 OKF 边界分工**：TeamWiki 的受众定位（`Agent-First` vs. `Human × Agent Co-Native`）、与 Google Knowledge Compiler (OKF v0.3) Wiki 的 7 维机制对比、三层算法迭代分工及防双脑冲突不变量，统一收口于 [执行态 TeamWiki 与规范态 OKF 知识卷：受众、对比与事实边界](../patterns/teamai-vs-okf-vault-boundaries.md)。
 
 ## 全景架构图（Mermaid）
 
 ```mermaid
 flowchart TB
-    subgraph TA["TeamAI 执行态闭环 (teamwiki/)"]
-        S1["业务源码仓 / 已合入 MR"] -->|"teamai import / ci extract-mr"| S2["团队仓库主干<br/>teamwiki/evidence/code/<slug>/"]
-        S2 -->|"teamai codebase<br/>--deep-enrich / --reconcile / --lint"| S3["组件设计文档 · 架构总览<br/>代码图谱边 + MAPS_TO 候选"]
-        S3 -->|"teamai pull<br/>增量重建本地 search-index.json"| S4["teamai recall / teamai-recall 子 Agent<br/>Related: 双向关系 + Source freshness"]
-        S4 -.->|"会话采纳 / 摩擦沉淀"| LRN["孤儿分支 teamai-learnings<br/>learnings/ + votes/<user>.yaml"]
-    end
-
-    subgraph KC["Google KC 规范态闭环 (OKF v0.3 Vault)"]
-        K1["多源异构原件<br/>PPTX · PDF · DOCX · 规范 · 转录"] -->|"只增不改"| K2["Layer 1: raw/<br/>不可变原件 + SHA-256 溯源"]
-        K2 -->|"/ingest 两阶段编译"| K3["Layer 2: wiki/<br/>x-kc-* 认识论图谱"]
-        K3 -->|"vault-lint --approve-human / vault-correct"| K4["单调信任主档 + 三态 CAS 扫改"]
-        K4 -->|"纯内存 Okapi BM25 + --expand-hops 1"| K5["vault-query --federated<br/>3D WebGL 图谱 / 可选 MCP"]
-    end
-
-    LRN -.->|"置信度 >= 0.90 晋升规则/模式"| K3
-    K5 -.->|"--patterns-path 净室联邦复用"| S1
+    S1["业务源码仓 / 已合入 MR"] -->|"teamai import / ci extract-mr"| S2["团队仓库保护主干<br/>teamwiki/evidence/code/<slug>/"]
+    S2 -->|"teamai codebase<br/>--deep-enrich / --reconcile / --lint"| S3["组件设计文档 · 架构总览<br/>代码图谱边 + MAPS_TO 候选"]
+    S3 -->|"teamai pull<br/>增量重建本地 search-index.json"| S4["teamai recall / teamai-recall 子 Agent<br/>Related: 双向关系 + Source freshness"]
+    S4 -.->|"会话采纳 / 摩擦沉淀"| LRN["孤儿分支 teamai-learnings<br/>learnings/ + votes/<user>.yaml"]
+    LRN -.->|"置信度 >= 0.90 晋升规则/模式"| OKF["OKF v0.3 知识卷（规范态与长程边界）<br/>见 teamai-vs-okf-vault-boundaries.md"]
 ```
 
 ## 跨域对照与边界审计
@@ -168,39 +157,24 @@ teamai dashboard
 
 ---
 
-### 3. TeamWiki vs. Google Knowledge Compiler (KC) 编译 Wiki 全维度对比
+### 3. 与 OKF / Google KC 知识卷的分工入口（避免重复正文）
 
-| 对比维度 | TeamAI `teamwiki/`（执行态代码知识图谱） | Google KC 编译出的 OKF v0.3 Wiki（规范态知识卷） |
-| :--- | :--- | :--- |
-| **定位与核心抽象** | **高频执行态上下文**：Agent Harness 的配套代码知识库，服务编码现场快速理解模块与架构 | **低频规范态长程编译图谱**：将多源异构资料编译为可审计、厂商无关、人机双友好的权威知识包 |
-| **主要输入源** | 业务源码仓库（`--dir`/`--from-repo`/`--from-org`）、MR 增量变更与配套 `learnings/` | 任意多源异构证据：PPTX/DOCX/PDF/XLSX、网页、会议转录、工程规范、代码仓文档等 |
-| **分层与溯源架构** | 团队 Git 仓库下 `teamwiki/evidence/code/<slug>/` + `teamwiki/product/`（与 Harness 同库） | 严格 **4-Layer 编译栈**：Layer 0 `purpose.md` → Layer 1 不可变 `raw/`（SHA-256 溯源）→ Layer 2 `wiki/` → Layer 3 `index.md` / `log.md` / `GEMINI.md` |
-| **关系图谱模型** | **代码与工程资源边**：代码自动边 `DEPENDS_ON` / `CONTAINS` / `IMPLEMENTS` + 资源边 `MAPS_TO` / `REFERENCES` / `SUPERSEDES` / `CONFLICTS_WITH` | **认识论语义边（OKF `x-kc-*`）**：`corroborates`（印证）、`complements`（互补）、`extends`（扩展）、`contradicts`（显式矛盾）、`supersedes`（替代） |
-| **检索引擎与索引产物** | 本机落盘 `search-index.json`（不入 Git，`teamai pull` 增量重建，`Intl.Segmenter` BM25）+ 采纳投票置信度加权 | **纯内存无状态** stdlib Okapi BM25（零 `.sqlite` / 零落盘索引文件），支持 `--expand-hops 1` 沿 `x-kc-*` 展开 1 跳 |
-| **信任与纠偏机制** | **活跃度/采纳反馈驱动**：`votes/<user>.yaml` 双重采纳置信度 + `maintenance` 归档与 `promote` 晋升 PR；代码靠 `Source freshness` 标新旧 | **单调信任 + 全局三态扫改**：`verified[].at >= generated.at` 人工盖章（`vault-lint --approve-human`）、`stale_after` 告警、`/vault-correct` 三态 CAS 全局扫改（历史记录字节锁定） |
-| **消费与跨库复用** | 由 `teamai pull` 分发至 20+ 编程工具、由 `teamai-recall` 子 Agent 消费；靠 `teamai.yaml` / Role & Project Namespace 分层 | 本机/CI 零锁定消费 + 60 FPS 3D WebGL 图谱 + 可选 Opt-In MCP Server；跨卷通过 `vault-query --federated --patterns-path` + Fail-Closed DLP 门禁（`sanitize_check --strict`）联邦复用 |
+为遵循单一权威原则、避免两处维护对比与边界正文，以下内容统一收口于工程模式 **[执行态 TeamWiki 与规范态 OKF 知识卷：受众、对比与事实边界](../patterns/teamai-vs-okf-vault-boundaries.md)**：
 
----
-
-### 4. 单一权威分工与协同闭环（避免双脑冲突）
-
-- **按事实类别划分单一权威（不双向手工复制正文）**：
-  1. **TeamAI 团队仓库掌管**：Skills / Rules / Hooks / MCP 分发资产、会话摩擦短周期 `learnings/`、源码自动提取的 `teamwiki/evidence/code/` 与 Scorers / Benchmarks。
-  2. **OKF v0.3 知识卷掌管**：战略目的论（`purpose.md`）、跨源异构原件归档（`raw/`）、实体主档、跨文档架构综合（`wiki/synthesis/`）与经人工盖章的权威结论。
-- **单向流转与联邦消费**：
-  - **上行提炼**：`teamai` 捕获的高频 `learnings/` 达到晋升阈值（置信度 `>= 0.90`、`>= 5` upvote、`>= 2` 贡献者、`>= 14` 天）后晋升为团队 `rules/`/`skills/`，其沉淀出的通用架构模式再归档入 OKF 知识卷 `wiki/patterns/`。[^teamai-knowledge]
-  - **下行复用**：公开净室 OKF 知识卷（如本 `teamai-vault`）直接通过 `vault-query --federated --patterns-path` 挂载给下游私有知识卷做零基建联邦检索，成熟规则再按需以单向 PR 投影至 `teamai` 团队仓库的 `docs/` 或 `rules/`。
+- **受众定位**：TeamWiki 属于 `Agent-First`（产品定义、分发注入、压缩输出与采纳评分均面向 Agent，人类侧重边界治理与导览），区别于传统 `Human-First` 团队 Wiki 与 `Human × Agent Co-Native` 的 OKF v0.3 知识卷。
+- **7 维机制对比与协同闭环**：涵盖输入源、4-Layer 溯源、`x-kc-*` vs `related:` 边语义、无状态 BM25 vs 本地 `search-index.json`、单调信任与晋升/联邦流转。
+- **核心算法与架构迭代三层归属（实践建议）**：源码仓（RFC + Eval 基线）→ OKF 知识卷（跨版本决策账本）→ TeamWiki（MR 后自动跟码与高置信防坑规则）。
 
 ## 开放论题验证
 
-1. **对 [purpose.md](../../purpose.md) Thesis 1 的验证**：将分散在指南与设计稿中的 `teamai import`、`teamai codebase`、`teamai recall`、`teamai ci extract-mr` 与常见排坑收束为单页全生命周期速查，显著降低人类工程师与 Agent 检索 TeamWiki 操作细节的上下文成本。
-2. **对 [purpose.md](../../purpose.md) Thesis 2 的验证**：通过 7 维结构化对比与单向流转图，明确划清了执行态 TeamWiki（代码仓映射、源码新鲜度、采纳率）与规范态 OKF 知识卷（不可变 `raw/`、认识论边、单调信任与三态纠偏）的职责边界，消除了双脑漂移风险。
-3. **对 [purpose.md](../../purpose.md) Thesis 3 的验证**：本文 100% 依据公开开源原件整理，无任何私有路径、内部域名或组织标识，可直接作为下游业务卷通过 `--federated` 检索的规范对比参考。
+1. **对 [purpose.md](../../purpose.md) Thesis 1 的验证**：将分散在指南与设计稿中的 `teamai import`、`teamai codebase`、`teamai recall`、`teamai ci extract-mr` 与常见排坑收束为单页全生命周期 CLI 速查，显著降低人类工程师与 Agent 检索 TeamWiki 操作细节的上下文成本。
+2. **对 [purpose.md](../../purpose.md) Thesis 2 的验证**：本文聚焦执行态 CLI 实操与目录契约，并将受众定位、7 维对比及三层单一权威边界统一导流至 [teamai-vs-okf-vault-boundaries.md](../patterns/teamai-vs-okf-vault-boundaries.md)，在卷内自身首先消除双份正文漂移。
+3. **对 [purpose.md](../../purpose.md) Thesis 3 的验证**：本文 100% 依据公开开源原件整理，无任何私有路径、内部域名或组织标识，可直接作为下游业务卷通过 `--federated` 检索的 TeamWiki 实操参考。
 
 ## 关联知识节点
 
 - 核心概念：[Git 原生团队记忆、Recall 排序与代码知识图谱](../concepts/git-native-memory-and-recall.md) · [TeamAI 三层能力体系与双通道流转](../concepts/three-layer-teamai-architecture.md)
-- 工程模式：[执行态 TeamWiki 与规范态 OKF 知识卷的事实边界](../patterns/teamai-vs-okf-vault-boundaries.md)
+- 工程模式：[执行态 TeamWiki 与规范态 OKF 知识卷：受众、对比与事实边界](../patterns/teamai-vs-okf-vault-boundaries.md)
 - 源摘要：[TeamAI CLI README、产品概览与 package.json 摘要](../sources/teamai-readme-and-overview.md) · [Git 原生记忆与团队智能平台历史设计稿摘要](../sources/teamai-memory-and-intelligence-designs.md)
 - 顶层综合：[TeamAI 架构全景综合与开放论题审计](teamai-architecture-synthesis.md)
 
