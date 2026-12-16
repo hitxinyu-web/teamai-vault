@@ -70,6 +70,7 @@ flowchart LR
 
 - 核心概念：[TeamAI 三层能力体系与双通道流转](three-layer-teamai-architecture.md) · [步骤运行时协议 v1](step-runtime-protocol.md)
 - 工程模式：[多工具投递路径与 Hook 等待边界](../patterns/multi-tool-delivery-and-hook-boundaries.md) · [锁文件、诊断修复与安全卸载排坑](../patterns/lock-uninstall-and-troubleshooting.md)
+- 顶层综合：[TeamAI 组织提效量化与多角色基线建立指南](../synthesis/teamai-effectiveness-measurement-and-baseline.md)
 
 [^teamai-distribution]: TeamAI Distribution Guide (`raw/teamai-guide-distribution.md`).
 [^teamai-faq]: TeamAI FAQ & Uninstall Guide (`raw/teamai-guide-faq.md`).

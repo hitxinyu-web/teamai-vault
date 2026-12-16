@@ -5,7 +5,7 @@ Compiled knowledge directory for this OKF v0.3 bundle (see [Master Index](../ind
 ## Sections
 
 - `wiki/sources/`:
-  - [teamai-readme-and-overview](sources/teamai-readme-and-overview.md) · [teamai-engineering-contract](sources/teamai-engineering-contract.md) · [teamai-memory-and-intelligence-designs](sources/teamai-memory-and-intelligence-designs.md) · [teamai-workflows-and-scorers-defaults](sources/teamai-workflows-and-scorers-defaults.md)
+  - [teamai-readme-and-overview](sources/teamai-readme-and-overview.md) · [teamai-engineering-contract](sources/teamai-engineering-contract.md) · [teamai-memory-and-intelligence-designs](sources/teamai-memory-and-intelligence-designs.md) · [teamai-workflows-and-scorers-defaults](sources/teamai-workflows-and-scorers-defaults.md) · [teamai-measurement-guides-summary](sources/teamai-measurement-guides-summary.md)
 - `wiki/entities/`:
   - [teamai-cli](entities/teamai-cli.md) · [teamai-agent-ecosystem](entities/teamai-agent-ecosystem.md)
 - `wiki/concepts/`:
@@ -13,7 +13,7 @@ Compiled knowledge directory for this OKF v0.3 bundle (see [Master Index](../ind
 - `wiki/patterns/`:
   - [multi-tool-delivery-and-hook-boundaries](patterns/multi-tool-delivery-and-hook-boundaries.md) · [lock-uninstall-and-troubleshooting](patterns/lock-uninstall-and-troubleshooting.md) · [teamai-vs-okf-vault-boundaries](patterns/teamai-vs-okf-vault-boundaries.md)
 - `wiki/synthesis/`:
-  - [teamai-architecture-synthesis](synthesis/teamai-architecture-synthesis.md)
+  - [teamai-architecture-synthesis](synthesis/teamai-architecture-synthesis.md) · [teamai-effectiveness-measurement-and-baseline](synthesis/teamai-effectiveness-measurement-and-baseline.md)
 
 ## Ledgers
 

@@ -1,6 +1,6 @@
 {
   "manifest_version": "1.1",
-  "synced_at": "2026-12-16T06:10:43Z",
+  "synced_at": "2026-12-16T07:40:00Z",
   "upstreams": {
     "teamai": {
       "repo": "https://github.com/Tencent/teamai-cli.git",
@@ -19,18 +19,14 @@
   },
   "ignored_paths": {
     "teamai": [
-      "docs/guide/zh-CN/benchmarks.md",
-      "docs/guide/zh-CN/dashboard.md",
       "docs/guide/zh-CN/diagnostics.md",
       "docs/guide/zh-CN/http-contract.md",
       "docs/guide/zh-CN/member-guide.md",
       "docs/guide/zh-CN/providers.md",
       "docs/guide/zh-CN/reference.md",
-      "docs/guide/zh-CN/reporting.md",
       "docs/guide/zh-CN/runtime-paseo.md",
       "docs/guide/zh-CN/runtime-sandbox.md",
       "docs/guide/zh-CN/runtime-t3.md",
-      "docs/guide/zh-CN/scorers.md",
       "docs/guide/zh-CN/sharing.md",
       "docs/guide/zh-CN/skill.md",
       "docs/guide/zh-CN/team-culture.md",
@@ -129,6 +125,30 @@
       "upstream_path": "docs/designs/team-intelligence-platform.md",
       "local_path": "raw/teamai-design-team-intelligence-platform.md",
       "sha256": "61624b76f58aa5e95e2b62439c69fb1037a13d303ec105222ad7c80d0263fa10"
+    },
+    {
+      "upstream": "teamai",
+      "upstream_path": "docs/guide/zh-CN/benchmarks.md",
+      "local_path": "raw/teamai-guide-benchmarks.md",
+      "sha256": "b283de362cbb7cdf27f74a8622af3da75f77adee04c720fa58c275e0cda7025a"
+    },
+    {
+      "upstream": "teamai",
+      "upstream_path": "docs/guide/zh-CN/dashboard.md",
+      "local_path": "raw/teamai-guide-dashboard.md",
+      "sha256": "e86f7ab4dc191e4365efe862f309f6f7847b4a4581faf013420b6b0633d0cec4"
+    },
+    {
+      "upstream": "teamai",
+      "upstream_path": "docs/guide/zh-CN/reporting.md",
+      "local_path": "raw/teamai-guide-reporting.md",
+      "sha256": "7014de64444795071aa5fe1c1c3e978222d2bb093a5e501b5428f53825ba9544"
+    },
+    {
+      "upstream": "teamai",
+      "upstream_path": "docs/guide/zh-CN/scorers.md",
+      "local_path": "raw/teamai-guide-scorers.md",
+      "sha256": "2d615469ad175c4da6a3858e96896edfed6cf5cb86bfd5ec794a441d68629d64"
     }
   ]
 }

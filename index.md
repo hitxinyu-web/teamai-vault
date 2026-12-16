@@ -18,6 +18,7 @@ description: "Tencent teamai-cli (v0.22.0) 公开纯净室 OKF v0.3 知识卷总
 | [TeamAI CLI 工程契约与架构红线摘要 (AGENTS.md)](wiki/sources/teamai-engineering-contract.md) | `l2` · `reference` | Workflow-First、禁止工作流外直调 AI、Scorer 唯一评判、11 维检查表与 Verify World 摘要。 |
 | [Git 原生记忆与团队智能平台历史设计稿摘要](wiki/sources/teamai-memory-and-intelligence-designs.md) | `l3` · `reference` | 2026-03 两份核心设计稿脉络与相对 v0.22.0 现行实现的 4 项架构演进对照。 |
 | [默认工作流与默认评分器契约摘要](wiki/sources/teamai-workflows-and-scorers-defaults.md) | `l2` · `reference` | `inputs/outputs` 接口、`invoke` 三级控制、`teamai-routing`/`teamai-adoption` 与 Fail-Closed 覆写校验。 |
+| [Benchmark、Dashboard、用量上报与评分器指南摘要](wiki/sources/teamai-measurement-guides-summary.md) | `l2` · `reference` | `team: none`/`without` 消融、`sessions-to-tasks`、Dashboard 改进中心、会话产出与 `verified` 隔离级别摘要。 |
 
 ---
 
@@ -57,6 +58,7 @@ description: "Tencent teamai-cli (v0.22.0) 公开纯净室 OKF v0.3 知识卷总
 | 综合文档 | 深度 · Diátaxis | 核心发现 |
 | :--- | :--- | :--- |
 | [TeamAI 架构全景综合与开放论题审计](wiki/synthesis/teamai-architecture-synthesis.md) | `l3` · `explanation` | 全景 Mermaid 架构图、历史设计稿 vs v0.22.0 演进审计与 3 条开放论题首轮验证。 |
+| [TeamAI 组织提效量化与多角色基线建立指南](wiki/synthesis/teamai-effectiveness-measurement-and-baseline.md) | `l2` · `explanation` | 三层归因漏斗、三轨基线建立打法、产/研/测角色指标矩阵与 6 项工程统计防线。 |
 
 ---
 
