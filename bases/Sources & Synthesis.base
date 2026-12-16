@@ -1,0 +1,50 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - or:
+        - 'file.inFolder("wiki/sources")'
+        - 'file.inFolder("wiki/synthesis")'
+formulas:
+  days_untouched: '(now() - file.mtime).days.round(0)'
+properties:
+  file.name:
+    displayName: "Deliverable / Source"
+  type:
+    displayName: "Type"
+  status:
+    displayName: "Status"
+  tags:
+    displayName: "Tags"
+  updated:
+    displayName: "Updated"
+  formula.days_untouched:
+    displayName: "Days Untouched"
+views:
+  - type: table
+    name: "🔬 Synthesis & Proposals"
+    filters:
+      - 'file.inFolder("wiki/synthesis")'
+    order:
+      - file.name
+      - status
+      - tags
+      - updated
+      - formula.days_untouched
+  - type: table
+    name: "📥 Distilled Sources"
+    filters:
+      - 'file.inFolder("wiki/sources")'
+    order:
+      - file.name
+      - status
+      - tags
+      - updated
+      - formula.days_untouched
+  - type: table
+    name: "All Sources & Synthesis"
+    order:
+      - file.name
+      - type
+      - status
+      - tags
+      - updated

@@ -1,0 +1,64 @@
+name: Upstream Watch (Dirty Check & Draft PR)
+
+on:
+  schedule:
+    - cron: "0 2 * * 1" # Every Monday at 02:00 UTC (10:00 UTC+8)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  watch-upstreams:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout teamai-vault
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Clone Tencent/teamai-cli upstream
+        run: |
+          git clone --depth 50 https://github.com/Tencent/teamai-cli.git /tmp/teamai-cli
+
+      - name: Detect dirty raw/ files & calculate wiki blast radius
+        id: check
+        run: |
+          python3 .github/scripts/check_upstream.py \
+            --vault . \
+            --teamai-dir /tmp/teamai-cli \
+            --update \
+            --report-out /tmp/upstream-report.md
+
+      - name: Open or Update Draft PR for Incremental Recompile
+        if: steps.check.outputs.needs_attention == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          DATE_STR=$(date -u +%Y-%m-%d)
+          BRANCH="chore/upstream-sync-${DATE_STR}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add upstream-manifest.json raw/
+          if git diff --cached --quiet; then
+            git commit --allow-empty -m "chore(upstream): review unmanaged upstream additions (${DATE_STR})"
+          else
+            git commit -m "chore(upstream): sync changed raw/ sources (${DATE_STR})"
+          fi
+          git push -f origin "$BRANCH"
+          EXISTING_PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" --body-file /tmp/upstream-report.md
+          else
+            gh pr create \
+              --draft \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore(upstream): incremental recompile for teamai-cli changes (${DATE_STR})" \
+              --body-file /tmp/upstream-report.md
+          fi

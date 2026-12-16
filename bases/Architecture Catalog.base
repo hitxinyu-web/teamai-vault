@@ -1,0 +1,98 @@
+filters:
+  and:
+    - file.ext == "md"
+    - or:
+        - file.inFolder("wiki/concepts")
+        - file.inFolder("wiki/patterns")
+formulas:
+  days_untouched: (now() - file.mtime).days.round(0)
+properties:
+  file.name:
+    displayName: Architecture / Pattern
+  status:
+    displayName: Status
+  type:
+    displayName: Type
+  tags:
+    displayName: Tags
+  updated:
+    displayName: Updated
+  formula.days_untouched:
+    displayName: Days Untouched
+views:
+  - type: table
+    name: All Patterns & Concepts
+    order:
+      - file.name
+      - status
+      - tags
+      - updated
+      - formula.days_untouched
+  - type: table
+    name: 🤖 Multi-Agent & Orchestration
+    filters:
+      or:
+        - file.hasTag("multi-agent")
+        - file.hasTag("architecture/multi-agent")
+        - file.hasTag("a2a-protocol")
+        - file.hasTag("model-context-protocol")
+    order:
+      - file.name
+      - status
+      - tags
+      - updated
+  - type: table
+    name: 🧠 Context & Knowledge Compiler
+    filters:
+      or:
+        - file.hasTag("context-engineering")
+        - file.hasTag("knowledge-compiler")
+        - file.hasTag("architecture/llm-wiki")
+        - file.hasTag("llm-wiki")
+        - file.hasTag("spec-driven-development")
+    order:
+      - file.name
+      - status
+      - tags
+      - updated
+  - type: table
+    name: 🔒 Security & Governance
+    filters:
+      or:
+        - file.hasTag("security")
+        - file.hasTag("security/zero-trust")
+        - file.hasTag("identity")
+        - file.hasTag("agent-governance")
+        - file.hasTag("threat-defense")
+    order:
+      - file.name
+      - status
+      - tags
+      - updated
+  - type: table
+    name: ☁️ Cloud Modernization & Data
+    filters:
+      or:
+        - file.hasTag("cloud-migration")
+        - file.hasTag("modernization")
+        - file.hasTag("data-architecture")
+        - file.hasTag("finops")
+        - file.hasTag("google-cloud")
+    order:
+      - file.name
+      - status
+      - tags
+      - updated
+  - type: table
+    name: 🛠️ Invariants & Standards
+    filters:
+      or:
+        - file.inFolder("wiki/patterns")
+        - file.hasTag("skill-evolution/pattern")
+        - file.hasTag("markdown/syntax")
+        - file.hasTag("google-slides")
+    order:
+      - file.name
+      - status
+      - tags
+      - updated

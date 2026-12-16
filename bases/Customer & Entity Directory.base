@@ -1,0 +1,73 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.inFolder("wiki/entities")
+formulas:
+  days_untouched: (now() - file.mtime).days.round(0)
+properties:
+  file.name:
+    displayName: Entity
+  status:
+    displayName: Status
+  tags:
+    displayName: Tags
+  updated:
+    displayName: Last Updated
+  formula.days_untouched:
+    displayName: Days Untouched
+views:
+  - type: table
+    name: 🏢 Organizations & Projects
+    filters:
+      or:
+        - file.hasTag("customer")
+        - file.hasTag("entity/customer")
+    order:
+      - file.name
+      - status
+      - tags
+      - updated
+      - formula.days_untouched
+  - type: table
+    name: ☁️ Platforms, Products & Tools
+    filters:
+      or:
+        - file.hasTag("google-cloud")
+        - file.hasTag("agent-platform")
+        - file.hasTag("database")
+        - file.hasTag("tooling/compiler")
+        - file.hasTag("developer-tools")
+    order:
+      - file.name
+      - status
+      - tags
+      - updated
+  - type: table
+    name: 🤝 Partners & Ecosystem
+    filters:
+      or:
+        - file.hasTag("partner")
+        - file.hasTag("gsi")
+    order:
+      - file.name
+      - status
+      - tags
+      - updated
+  - type: table
+    name: 👤 People & Researchers
+    filters:
+      or:
+        - file.hasTag("person")
+        - file.hasTag("entity/person")
+    order:
+      - file.name
+      - tags
+      - updated
+  - type: table
+    name: All Entities
+    order:
+      - file.name
+      - status
+      - tags
+      - updated
+      - formula.days_untouched

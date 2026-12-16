@@ -1,0 +1,92 @@
+name: OKF v0.3 Dual-Validation & 3D Graph Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  validate-and-export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout teamai-vault
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Clone upstream KC & OKF validators
+        run: |
+          git clone --depth 1 https://github.com/GoogleCloudPlatform/knowledge-compiler.git /tmp/kc
+          git clone --depth 1 https://github.com/open-knowledge-format/open-knowledge-format.git /tmp/okf
+          python3 -m pip install pyyaml
+
+      - name: 1. Knowledge Compiler Strict Lint
+        run: python3 /tmp/kc/scripts/vault_lint.py . --strict
+
+      - name: 2. Upstream OKF v0.3 Independent Validation
+        run: python3 /tmp/okf/skills/okf-generate/scripts/validate.py .
+
+      - name: 3. Clean-Room DLP & Path Sanitization Gate
+        run: python3 /tmp/kc/scripts/sanitize_check.py . --strict
+
+      - name: 3b. GEMINI.md Upstream Protocol Invariant Gate
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+
+          text = Path("GEMINI.md").read_text(encoding="utf-8")
+          required_anchors = [
+              "aliases: []",
+              "superseded_by",
+              "executor.resource",
+              "attester.resource",
+              "verified[].at >= generated.at",
+              "reciprocal connections",
+              "[[Target|Alias]]",
+              "OKF v0.3 §9",
+              "BEGIN: VAULT_EXTENSIONS",
+          ]
+          missing = [a for a in required_anchors if a not in text]
+          if missing:
+              print("GEMINI.md missing upstream invariants:", missing, file=sys.stderr)
+              sys.exit(1)
+          print("GEMINI.md upstream invariants verified:", len(required_anchors))
+          PY
+
+      - name: 4. Build Dual-View GitHub Pages (Full-Screen Markdown Portal + 3D WebGL Graph)
+        run: |
+          mkdir -p /tmp/pages
+          cp .github/pages/index.html /tmp/pages/index.html
+          touch /tmp/pages/.nojekyll
+          cp README.md index.md purpose.md GEMINI.md log.md /tmp/pages/
+          cp -r wiki raw /tmp/pages/
+          python3 .github/scripts/build_pages_manifest.py --vault . --out /tmp/pages/manifest.json
+          python3 /tmp/kc/scripts/vault_graph.py . --export /tmp/pages/graph.html
+
+      - name: Upload GitHub Pages artifact
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: /tmp/pages
+
+  deploy-pages:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: validate-and-export
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy 3D WebGL Graph to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

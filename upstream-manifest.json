@@ -1,0 +1,134 @@
+{
+  "manifest_version": "1.1",
+  "synced_at": "2026-12-16T06:10:43Z",
+  "upstreams": {
+    "teamai": {
+      "repo": "https://github.com/Tencent/teamai-cli.git",
+      "track_mode": "version_and_whitelist_sha256",
+      "version": "v0.22.0",
+      "commit_sha": "3d834473128114ddfc77b2b2d3b3866f1a41417b"
+    }
+  },
+  "watch_globs": {
+    "teamai": [
+      "docs/product-overview.zh-CN.md",
+      "docs/guide/zh-CN/*.md",
+      "workflows/README.zh-CN.md",
+      "scorers/README.zh-CN.md"
+    ]
+  },
+  "ignored_paths": {
+    "teamai": [
+      "docs/guide/zh-CN/benchmarks.md",
+      "docs/guide/zh-CN/dashboard.md",
+      "docs/guide/zh-CN/diagnostics.md",
+      "docs/guide/zh-CN/http-contract.md",
+      "docs/guide/zh-CN/member-guide.md",
+      "docs/guide/zh-CN/providers.md",
+      "docs/guide/zh-CN/reference.md",
+      "docs/guide/zh-CN/reporting.md",
+      "docs/guide/zh-CN/runtime-paseo.md",
+      "docs/guide/zh-CN/runtime-sandbox.md",
+      "docs/guide/zh-CN/runtime-t3.md",
+      "docs/guide/zh-CN/scorers.md",
+      "docs/guide/zh-CN/sharing.md",
+      "docs/guide/zh-CN/skill.md",
+      "docs/guide/zh-CN/team-culture.md",
+      "docs/guide/zh-CN/windows.md",
+      "docs/guide/zh-CN/workflow-advanced.md",
+      "docs/guide/zh-CN/workflow.md"
+    ]
+  },
+  "files": [
+    {
+      "upstream": "teamai",
+      "upstream_path": "README.zh-CN.md",
+      "local_path": "raw/teamai-README.zh-CN.md",
+      "sha256": "082e07787f7450de7689d183ce190dc8f95061d961bb62f4fc7a987a30431047"
+    },
+    {
+      "upstream": "teamai",
+      "upstream_path": "package.json",
+      "local_path": "raw/teamai-package.json",
+      "sha256": "cf5773d0e03a6230bc42f0b117fd8428066ec6e25d46cb9462d7b74d91e6ca80"
+    },
+    {
+      "upstream": "teamai",
+      "upstream_path": "AGENTS.md",
+      "local_path": "raw/teamai-AGENTS.md",
+      "sha256": "fa173cd5ec5f80fddc55b4b4c04c6e6d835cbaf472b33db0314e6cdadb90cd17"
+    },
+    {
+      "upstream": "teamai",
+      "upstream_path": "docs/product-overview.zh-CN.md",
+      "local_path": "raw/teamai-product-overview.md",
+      "sha256": "d065a236f65b38ff189577a3811f9e4e0c898b768e8533b1ab8c47913eee95bc"
+    },
+    {
+      "upstream": "teamai",
+      "upstream_path": "docs/guide/zh-CN/getting-started.md",
+      "local_path": "raw/teamai-guide-getting-started.md",
+      "sha256": "d62e8eb79459455060be54f6ec9550710f14692b70c72beba5d7a59436f80edd"
+    },
+    {
+      "upstream": "teamai",
+      "upstream_path": "docs/guide/zh-CN/distribution.md",
+      "local_path": "raw/teamai-guide-distribution.md",
+      "sha256": "5d44bf2ad5e00976d048979f8edee33aadf4bfc33504992317dc56b15bbdce61"
+    },
+    {
+      "upstream": "teamai",
+      "upstream_path": "docs/guide/zh-CN/knowledge.md",
+      "local_path": "raw/teamai-guide-knowledge.md",
+      "sha256": "35464a9a2c45425f321c4801b80d3229c0827cd7d55c85afcddccdda0e27d5bf"
+    },
+    {
+      "upstream": "teamai",
+      "upstream_path": "docs/guide/zh-CN/tool-support.md",
+      "local_path": "raw/teamai-guide-tool-support.md",
+      "sha256": "a23bf308d128ec3dc0e30a3472869e4f7df51270522308d423d1aa29e5ec02a3"
+    },
+    {
+      "upstream": "teamai",
+      "upstream_path": "docs/guide/zh-CN/self-improvement.md",
+      "local_path": "raw/teamai-guide-self-improvement.md",
+      "sha256": "bdc27eef5bab3aefb95dceae0586aa294c73e1131e387881f6188f83abf9a28f"
+    },
+    {
+      "upstream": "teamai",
+      "upstream_path": "docs/guide/zh-CN/runtime-protocol.md",
+      "local_path": "raw/teamai-guide-runtime-protocol.md",
+      "sha256": "fe75748fee9f74c053ced23be434168d792ff9eb965d2d39b8d64d800a177016"
+    },
+    {
+      "upstream": "teamai",
+      "upstream_path": "docs/guide/zh-CN/faq.md",
+      "local_path": "raw/teamai-guide-faq.md",
+      "sha256": "39e2c180d67599588c783f5a21b0f124e3dde86bac5d8dce3d05a04bd708626f"
+    },
+    {
+      "upstream": "teamai",
+      "upstream_path": "workflows/README.zh-CN.md",
+      "local_path": "raw/teamai-workflows-README.md",
+      "sha256": "d49532b7fb1fa7b41c5b47f4898954928ee5ccce3590ea57c418e0d0e5380a46"
+    },
+    {
+      "upstream": "teamai",
+      "upstream_path": "scorers/README.zh-CN.md",
+      "local_path": "raw/teamai-scorers-README.md",
+      "sha256": "d3150a17f72fdc099d1a9a73faa013aab03c6dbb354b5e9ca04d2f3c0d7576c9"
+    },
+    {
+      "upstream": "teamai",
+      "upstream_path": "docs/designs/git-native-memory.md",
+      "local_path": "raw/teamai-design-git-native-memory.md",
+      "sha256": "dc6ddbdd963e0636c08fe2fdb558f25091d0321743a8aeb4401675c4bcf5dd17"
+    },
+    {
+      "upstream": "teamai",
+      "upstream_path": "docs/designs/team-intelligence-platform.md",
+      "local_path": "raw/teamai-design-team-intelligence-platform.md",
+      "sha256": "61624b76f58aa5e95e2b62439c69fb1037a13d303ec105222ad7c80d0263fa10"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'file.inFolder("wiki")'
+formulas:
+  days_untouched: '(now() - file.mtime).days.round(0)'
+properties:
+  file.name:
+    displayName: "Note"
+  type:
+    displayName: "Type"
+  status:
+    displayName: "Status"
+  tags:
+    displayName: "Tags"
+  updated:
+    displayName: "Updated"
+  formula.days_untouched:
+    displayName: "Days Ago"
+views:
+  - type: table
+    name: "⚡ Touched Last 7 Days"
+    filters:
+      - 'formula.days_untouched <= 7'
+    order:
+      - file.name
+      - type
+      - status
+      - updated
+      - formula.days_untouched
+  - type: table
+    name: "📅 Touched Last 30 Days"
+    filters:
+      - 'formula.days_untouched <= 30'
+    order:
+      - file.name
+      - type
+      - status
+      - updated
+      - formula.days_untouched
+  - type: table
+    name: "🗂️ All Compiled Notes"
+    order:
+      - file.name
+      - type
+      - status
+      - tags
+      - updated
+      - formula.days_untouched
