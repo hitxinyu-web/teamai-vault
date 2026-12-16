@@ -55,7 +55,7 @@ x-kc-complements:
 ## 关联知识节点
 
 - 核心概念：[Git 原生团队记忆、Recall 排序与代码知识图谱](../concepts/git-native-memory-and-recall.md) · [TeamAI 三层能力体系与双通道流转](../concepts/three-layer-teamai-architecture.md)
-- 顶层综合：[TeamAI 架构全景综合与开放论题审计](../synthesis/teamai-architecture-synthesis.md)
+- 顶层综合：[TeamAI 架构全景综合与开放论题审计](../synthesis/teamai-architecture-synthesis.md) · [TeamWiki 实操速查与 Google Knowledge Compiler Wiki 全维度对比](../synthesis/teamwiki-usage-and-kc-comparison.md)
 
 [^teamai-knowledge]: TeamAI Team Context Guide (`raw/teamai-guide-knowledge.md`).
 [^teamai-overview]: TeamAI Product Overview (`raw/teamai-product-overview.md`).

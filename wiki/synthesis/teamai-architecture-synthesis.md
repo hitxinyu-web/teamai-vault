@@ -96,7 +96,7 @@ flowchart TB
 - 实体档案：[Tencent teamai-cli (v0.22.0)](../entities/teamai-cli.md) · [TeamAI 多工具适配生态](../entities/teamai-agent-ecosystem.md)
 - 核心概念：[TeamAI 三层能力体系与双通道流转](../concepts/three-layer-teamai-architecture.md) · [分层分发、作用域与版本固定](../concepts/layered-distribution-and-scopes.md) · [Git 原生团队记忆、Recall 排序与代码知识图谱](../concepts/git-native-memory-and-recall.md) · [Workflow-First、默认评分器与自改进闭环](../concepts/workflow-scorer-self-improvement-loop.md) · [步骤运行时协议 v1](../concepts/step-runtime-protocol.md)
 - 工程模式：[多工具投递路径与 Hook 等待边界](../patterns/multi-tool-delivery-and-hook-boundaries.md) · [锁文件、诊断修复与安全卸载排坑](../patterns/lock-uninstall-and-troubleshooting.md) · [执行态 TeamWiki 与规范态 OKF 知识卷的事实边界](../patterns/teamai-vs-okf-vault-boundaries.md)
-- 专题综合：[TeamAI 组织提效量化与多角色基线建立指南](teamai-effectiveness-measurement-and-baseline.md) · [TeamAI 权限治理与安全边界](teamai-permissions-and-security-boundaries.md)
+- 专题综合：[TeamAI 组织提效量化与多角色基线建立指南](teamai-effectiveness-measurement-and-baseline.md) · [TeamAI 权限治理与安全边界](teamai-permissions-and-security-boundaries.md) · [TeamWiki 实操速查与 Google Knowledge Compiler Wiki 全维度对比](teamwiki-usage-and-kc-comparison.md)
 
 [^teamai-readme]: TeamAI CLI README (`raw/teamai-README.zh-CN.md`).
 [^teamai-agents-md]: TeamAI CLI `AGENTS.md` (`raw/teamai-AGENTS.md`).
