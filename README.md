@@ -4,7 +4,7 @@
 >
 > **用 [GoogleCloudPlatform/knowledge-compiler](https://github.com/GoogleCloudPlatform/knowledge-compiler) 编译腾讯开源团队 AI 基础设施 [Tencent/teamai-cli](https://github.com/Tencent/teamai-cli) (`v0.22.0`)**。
 >
-> 本仓库采用 **「单一权威图谱 + 人机双消费面」** 设计：底层 `wiki/` 19 篇原子笔记（加 1 份技能演进台账）同时服务于 **AI Agent（经 `index.md` + `purpose.md` + BM25 `vault-query --expand-hops 1`）** 与 **人类学习者（经本页 L1 → L2 → L3 路线图与 3D WebGL 图谱）**，100% 公开纯净室、零私有组织信息、通过 `vault-lint --strict` + 上游 OKF `validate.py` + `sanitize_check --strict` 三重门禁。
+> 本仓库采用 **「单一权威图谱 + 人机双消费面」** 设计：底层 `wiki/` 23 篇原子笔记（加 1 份技能演进台账）同时服务于 **AI Agent（经 `index.md` + `purpose.md` + BM25 `vault-query --expand-hops 1`）** 与 **人类学习者（经本页 L1 → L2 → L3 路线图与 3D WebGL 图谱）**，100% 公开纯净室、零私有组织信息、通过 `vault-lint --strict` + 上游 OKF `validate.py` + `sanitize_check --strict` 三重门禁。
 
 ---
 
@@ -20,7 +20,7 @@
 ### 🔵 L2 · 深度功能与治理层（30–45 min · 团队落地与排坑）
 4. **分层分发与灰度固定**：[分层分发、作用域与版本固定](wiki/concepts/layered-distribution-and-scopes.md) · [TeamAI 权限治理与安全边界](wiki/synthesis/teamai-permissions-and-security-boundaries.md)
 5. **Git 原生记忆与代码图谱**：[Git 原生团队记忆、Recall 排序与代码知识图谱](wiki/concepts/git-native-memory-and-recall.md)
-6. **工作流、评分器与自改进**：[Workflow-First、默认评分器与自改进闭环](wiki/concepts/workflow-scorer-self-improvement-loop.md) · [默认工作流与默认评分器契约摘要](wiki/sources/teamai-workflows-and-scorers-defaults.md) · [Benchmark、Dashboard、用量上报与评分器指南摘要](wiki/sources/teamai-measurement-guides-summary.md)
+6. **工作流、评分器与自改进**：[Workflow-First、默认评分器与自改进闭环](wiki/concepts/workflow-scorer-self-improvement-loop.md) · [默认工作流与默认评分器契约摘要](wiki/sources/teamai-workflows-and-scorers-defaults.md) · [Benchmark、Dashboard、用量上报与评分器指南摘要（总览导览）](wiki/sources/teamai-measurement-guides-summary.md) · 逐篇精编译（[Benchmarks](wiki/sources/teamai-guide-benchmarks-digest.md) / [Scorers](wiki/sources/teamai-guide-scorers-digest.md) / [Dashboard](wiki/sources/teamai-guide-dashboard-digest.md) / [Reporting](wiki/sources/teamai-guide-reporting-digest.md)）
 7. **组织提效量化与三角色基线**：[TeamAI 组织提效量化与多角色基线建立指南](wiki/synthesis/teamai-effectiveness-measurement-and-baseline.md)
 8. **多工具落地避坑**：[多工具投递路径、Hook 等待预算与常见边界](wiki/patterns/multi-tool-delivery-and-hook-boundaries.md)
 9. **运维诊断与安全卸载**：[锁文件、诊断修复与安全卸载排坑](wiki/patterns/lock-uninstall-and-troubleshooting.md)

@@ -3,6 +3,7 @@
 Chronological audit log tracking all vault operations (`ingest`, `query`, `lint`, `refactor`).
 
 ## 2026-12-17
+- **ingest & refactor** | Deep Per-Guide Compilation (4 Measurement Guides, ~240 KB): Conducted exhaustive line-by-line gap audits of `benchmarks.md`, `dashboard.md`, `reporting.md`, and `scorers.md`; compiled 4 dedicated lossless source summaries (`teamai-guide-{benchmarks,dashboard,reporting,scorers}-digest.md`), refactored `teamai-measurement-guides-summary.md` into a 4-guide routing hub, fixed the 3rd default scorer (`teamai-correctness.md`) omission in `teamai-workflows-and-scorers-defaults.md`, patched security/privacy blind spots in `teamai-permissions-and-security-boundaries.md`, tightened statistical/cost notes in `teamai-effectiveness-measurement-and-baseline.md`, and added session-lock/batch-deadlock/Windows pitfalls to `lock-uninstall-and-troubleshooting.md`; updated `index.md`, `wiki/index.md`, and `README.md`.
 - **refactor** | Phase-1 Minimal R&D/QA Top-3 Pilot Integration: Integrated `§7 首轮试点最小化指标包：研发 / 测试 Top 3 对称三维模型（MVP Pilot）` into `wiki/synthesis/teamai-effectiveness-measurement-and-baseline.md`, reconciling the 6 core metrics (Efficiency / Quality / Organizational Capability), 8 diagnostic-only anti-pattern metrics, and minimal 2-datasource cadence with the existing 3-layer attribution funnel and `§6` Sprint calibration; updated `index.md`.
 
 ## 2026-12-16

@@ -1,9 +1,9 @@
 ---
-title: "Benchmark、Dashboard、用量上报与评分器指南摘要"
+title: "Benchmark、Dashboard、用量上报与评分器指南摘要（总览导览）"
 type: source-summary
-description: "TeamAI CLI v0.22.0 四篇核心量化指南（benchmarks、dashboard、reporting、scorers）的机制契约、基线实验控制与可观测性指标摘要。"
+description: "TeamAI CLI v0.22.0 四篇核心量化指南（benchmarks、dashboard、reporting、scorers，共 3,018 行 / ~240 KB）的总览路由与逐篇精编译导览入口。"
 created: "2026-12-16"
-updated: "2026-12-16"
+updated: "2026-12-17"
 tags:
   - tool/teamai-cli
   - architecture/measurement
@@ -25,7 +25,7 @@ sources:
   - id: teamai-scorers
     resource: "/raw/teamai-guide-scorers.md"
     title: "TeamAI Scorers Guide (zh-CN)"
-generated: { by: "knowledge-compiler/antigravity", at: "2026-12-16T07:45:00Z" }
+generated: { by: "knowledge-compiler/antigravity", at: "2026-12-17T03:15:00Z" }
 aliases:
   - "TeamAI Measurement Guides"
 x-kc-corroborates:
@@ -33,9 +33,14 @@ x-kc-corroborates:
   - "/wiki/synthesis/teamai-effectiveness-measurement-and-baseline.md"
 x-kc-extends:
   - "/wiki/sources/teamai-workflows-and-scorers-defaults.md"
+x-kc-complements:
+  - "/wiki/sources/teamai-guide-benchmarks-digest.md"
+  - "/wiki/sources/teamai-guide-dashboard-digest.md"
+  - "/wiki/sources/teamai-guide-reporting-digest.md"
+  - "/wiki/sources/teamai-guide-scorers-digest.md"
 ---
 
-# 📥 Benchmark、Dashboard、用量上报与评分器指南摘要
+# 📥 Benchmark、Dashboard、用量上报与评分器指南摘要（总览导览）
 
 ## TL;DR
 - **受控因果基准（`benchmarks.md`）**：支持 `team: [pulled, none]` 无团队资源基线对比、`team: { without: [<path>] }` + `covers:` 单资源消融（输出 `fit`/`missed`/`extra`/`idle`/`unknown` 与 95% Newcombe 区间）、`role:` / `recall: true` 对照臂，以及 `teamai-sessions-to-tasks` 按改动规模（S/M/L/XL）从历史会话批量生成测试任务。[^teamai-benchmarks]
@@ -44,6 +49,15 @@ x-kc-extends:
 - **评分器与隔离审计（`scorers.md`）**：支持目录化 Rubric（`scorers/<name>/SCORER.md` + `${TEAMAI_SCORER_DIR}`）、`sessions: true` 会话自动评判、人类终端专享手动标注（`invoke: deny`，写入 `judge: { kind: "human" }`），以及 `verified`（Claude Code / codex-cli / 独立目录 OpenCode）与 `best-effort` 工具隔离分层。[^teamai-scorers]
 
 ## 核心条款与要点
+
+### 四篇逐篇精编译导览表（无损细节请直达分篇精编译）
+
+| 原始指南（行 / 体积） | 逐篇精编译入口 | 覆盖核心明细与契约 |
+| :--- | :--- | :--- |
+| `raw/teamai-guide-benchmarks.md`（1,336 行 / ~93.5 KB） | [Benchmarks 指南精编译](teamai-guide-benchmarks-digest.md) | `SUITE.yaml` 16 键与任务 8 键、`check.add`/`protect` 禁忌、`benchmark run/try` 退出码、`teamai-correctness.md`、`strict: true` 8 扣留变量、成本估算、3 条回归配对规则、CI 模板与自建驱动协议 |
+| `raw/teamai-guide-scorers.md`（995 行 / ~77.6 KB） | [Scorers 指南精编译](teamai-guide-scorers-digest.md) | `deliver: pr` 三阶段预判、`scoring.yaml` 收敛与 `batch` 死锁/`samplingRate` 陷阱、三大默认评分器、`teamai-finished-sessions` 4 时钟、`--drain` 6 步、`score_override_*` 9 拒收码与 8 工具隔离 |
+| `raw/teamai-guide-dashboard.md`（558 行 / ~61.5 KB） | [Dashboard 指南精编译](teamai-guide-dashboard-digest.md) | 侧栏 3 组 IA 与 6 项隐私红线、3 个 JSON API、`requests.jsonl` 13 字段 Schema、`modelAliases` 回溯计价、资源分层 8 状态、13+ 平台 Session 同步迁移、8 类脱敏规则与 10 秒串行锁回滚 |
+| `raw/teamai-guide-reporting.md`（129 行 / ~7.2 KB） | [Reporting 指南精编译](teamai-guide-reporting-digest.md) | 三层上报开关与 `auto-report: pending`、`teamai digest` 周报全貌、`stats/<member>.yaml` 模式拆分、`outcomes` 4 类判定与 `reported-outcomes.json` 去重、4 种技能调用识别文法 |
 
 ### 1. Benchmark 套件与受控对比（`benchmarks.md`）
 - **无团队基线与资源消融**：
@@ -89,6 +103,7 @@ x-kc-extends:
 
 ## 关联知识节点
 
+- 逐篇精编译：[Benchmarks 指南精编译](teamai-guide-benchmarks-digest.md) · [Scorers 指南精编译](teamai-guide-scorers-digest.md) · [Dashboard 指南精编译](teamai-guide-dashboard-digest.md) · [Reporting 指南精编译](teamai-guide-reporting-digest.md)
 - 核心概念：[Workflow-First、默认评分器与自改进闭环](../concepts/workflow-scorer-self-improvement-loop.md) · [分层分发、作用域与版本固定](../concepts/layered-distribution-and-scopes.md) · [Git 原生团队记忆、Recall 排序与代码知识图谱](../concepts/git-native-memory-and-recall.md)
 - 源摘要：[默认工作流与默认评分器契约摘要](teamai-workflows-and-scorers-defaults.md) · [Git 原生记忆与团队智能平台历史设计稿摘要](teamai-memory-and-intelligence-designs.md)
 - 实体与综合：[TeamAI 多工具适配生态](../entities/teamai-agent-ecosystem.md) · [TeamAI 组织提效量化与多角色基线建立指南](../synthesis/teamai-effectiveness-measurement-and-baseline.md)

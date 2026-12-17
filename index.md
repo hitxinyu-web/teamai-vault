@@ -18,7 +18,11 @@ description: "Tencent teamai-cli (v0.22.0) 公开纯净室 OKF v0.3 知识卷总
 | [TeamAI CLI 工程契约与架构红线摘要 (AGENTS.md)](wiki/sources/teamai-engineering-contract.md) | `l2` · `reference` | Workflow-First、禁止工作流外直调 AI、Scorer 唯一评判、11 维检查表与 Verify World 摘要。 |
 | [Git 原生记忆与团队智能平台历史设计稿摘要](wiki/sources/teamai-memory-and-intelligence-designs.md) | `l3` · `reference` | 2026-03 两份核心设计稿脉络与相对 v0.22.0 现行实现的 4 项架构演进对照。 |
 | [默认工作流与默认评分器契约摘要](wiki/sources/teamai-workflows-and-scorers-defaults.md) | `l2` · `reference` | `inputs/outputs` 接口、`invoke` 三级控制、`teamai-routing`/`teamai-adoption` 与 Fail-Closed 覆写校验。 |
-| [Benchmark、Dashboard、用量上报与评分器指南摘要](wiki/sources/teamai-measurement-guides-summary.md) | `l2` · `reference` | `team: none`/`without` 消融、`sessions-to-tasks`、Dashboard 改进中心、会话产出与 `verified` 隔离级别摘要。 |
+| [Benchmark、Dashboard、用量上报与评分器指南摘要（总览导览）](wiki/sources/teamai-measurement-guides-summary.md) | `l2` · `reference` | 四篇量化指南（`benchmarks`、`dashboard`、`reporting`、`scorers`）的总览路由与逐篇精编译导览入口。 |
+| [Benchmarks 指南精编译（SUITE/Task Schema、统计回归与 CI 契约）](wiki/sources/teamai-guide-benchmarks-digest.md) | `l2` · `reference` | `benchmarks.md`（1,336 行）逐行精编译：SUITE/Task 完整 Schema、`teamai-correctness.md`、8 扣留变量、成本估算与 3 条回归配对规则。 |
+| [Scorers 指南精编译（评分器契约、三阶段预判、策略收敛与隔离矩阵）](wiki/sources/teamai-guide-scorers-digest.md) | `l2` · `reference` | `scorers.md`（995 行）逐行精编译：`deliver: pr` 三阶段预判、`scoring.yaml` 与 `batch` 陷阱、`--drain` 6 步与 9 覆写拒收码。 |
+| [Dashboard 指南精编译（多页签视图、API、资源分层与会话同步迁移）](wiki/sources/teamai-guide-dashboard-digest.md) | `l2` · `reference` | `dashboard.md`（558 行）逐行精编译：3 组侧栏 IA、3 个 JSON API、`requests.jsonl` Schema、13+ 平台会话迁移与 10 秒串行锁。 |
+| [Reporting 指南精编译（使用统计上报、周报、运行模式与会话产出契约）](wiki/sources/teamai-guide-reporting-digest.md) | `l2` · `reference` | `reporting.md`（129 行）逐行精编译：三层开关、`teamai digest` 周报、`outcomes` 4 类判定去重与 4 种技能调用识别文法。 |
 
 ---
 

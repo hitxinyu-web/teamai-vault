@@ -36,7 +36,7 @@ sources:
   - id: design-team-intelligence
     resource: "/raw/teamai-design-team-intelligence-platform.md"
     title: "Team Intelligence Platform Design"
-generated: { by: "knowledge-compiler/antigravity", at: "2026-12-17T03:00:00Z" }
+generated: { by: "knowledge-compiler/antigravity", at: "2026-12-17T03:15:00Z" }
 aliases:
   - "TeamAI Effectiveness & Baseline Guide"
 x-kc-extends:
@@ -101,7 +101,7 @@ flowchart TB
 
 1. **轨道 1：离线受控双臂基线（`teamai benchmark` —— 因果证据最硬）**
    - **批量构造真实任务**：利用 `teamai workflow start teamai-sessions-to-tasks --inputs '{"suite":"benchmarks/<role>/baseline","count":12}'` 从最近 30 天（带干净 `start` 与 `solution` 提交）的本地及队友推送会话中筛选任务，工作流自动按 diff 规模分桶（`S=40,3 M=200,10 L=800,30`，更大为 `XL`）；或由产/研/测各选 10 个近期典型工作写成任务并用 `teamai benchmark try` 校验基线有效（`startingCommit` 失败、`solutionCommit` 通过）。[^teamai-benchmarks]
-   - **配置无团队资源对照臂（`team: none`）**：在套件中设置 `matrix: { tool: [claude, codex], team: [none, pulled] }`（以及可选的 `team: { without: [<path>] }` + `covers:` 单资源消融），直接量化"零团队资产裸 AI"与"全套团队 Harness"在 **Pass rate（95% Wilson/Newcombe 区间）**、**Median duration** 与 **Cost per passed trial** 上的硬性差值。[^teamai-benchmarks]
+   - **配置无团队资源对照臂（`team: none`）**：在套件中设置 `matrix: { tool: [claude, codex], team: [none, pulled] }`（以及可选的 `team: { without: [<path>] }` + `covers:` 单资源消融），直接量化"零团队资产裸 AI"与"全套团队 Harness"在 **Pass rate（单 arm/评分器为 95% Wilson 区间；Dashboard 对比页签为配对 95% Newcombe 区间）**、**Median duration** 与 **Cost per passed trial（CLI 标记 `dominates`/`dominated`，Dashboard 标 `占优`/`互不占优`/Pareto）** 上的硬性差值。[^teamai-benchmarks][^teamai-dashboard]
 2. **轨道 2：历史自然交付基线（T-4~8 周，外部系统即刻回溯）**
    - 从 Git / 需求 / 缺陷系统导出过去 2–4 个完整迭代的交付数据。**必须按需求/PR 规模分桶后统计中位数（Median）与 P75**，避免单次大需求拉偏均值。
 3. **轨道 3：线上静默期与 Pilot 对照基线（T0 ~ T+2 周，双重差分）**
@@ -168,9 +168,9 @@ Judge the PRD artifact against ${TEAMAI_SCORER_DIR}/rubric.md and ${TEAMAI_SCORE
 
 1. **避免 `team: none` 被本机 User Scope 污染**：`teamai benchmark` 在检测到本机 User Scope 会向 `team: none` 的工具交付资源时会直接拒绝启动[^teamai-benchmarks]；所有基准与回归对比必须在干净无状态 CI Runner（`--sandbox`）运行。
 2. **对齐多工具观测水位与 `verified` 隔离约束**：如 [TeamAI 多工具适配生态](../entities/teamai-agent-ecosystem.md) 与 [评分器指南](../sources/teamai-measurement-guides-summary.md) 实证，**Cursor** 不支持 Benchmark 且 CLI 侧 Recall 为 `✗v`，**Antigravity** 不报模型名导致费用显示 `unpriced`，且 `best-effort` 工具（CodeBuddy、WorkBuddy、Cursor CLI、Pi、Antigravity CLI）不能评判声明 `isolation: verified` 的评分器[^teamai-scorers]。切忌将"工具未上报"误读为"某角色效率低"。
-3. **冻结度量期 Rubric，并通过终端人工标注校准 Judge**：修改评分器或评分器目录中任意文件都会生成新哈希并拆分统计口径[^teamai-scorers]，因此每个基线/对比周期内必须冻结 Rubric；同时由成员在**自己终端**执行 `teamai score --session <id> --scorer <name> --label <val> --push`（Agent 内执行会被 `invoke: deny` 拦截）标注样本，配合 Benchmark `calibration: { rate }` 盯紧 Judge-Human 一致率与假通过率[^teamai-scorers][^teamai-benchmarks]。
+3. **冻结度量期 Rubric，并通过终端人工标注校准 Judge（兼顾批量抽样成本陷阱）**：修改评分器或评分器目录中任意文件都会生成新哈希并拆分统计口径[^teamai-scorers]，因此每个基线/对比周期内必须冻结 Rubric；同时由成员在**自己终端**执行 `teamai score --session <id> --scorer <name> --label <val> --push`（Agent 内执行会被 `invoke: deny` 拦截）标注样本，配合 Benchmark `calibration: { rate }` 盯紧 Judge-Human 一致率与假通过率[^teamai-scorers][^teamai-benchmarks]。注意在 `batch: true` 下配置低 `samplingRate` 会因逐评分器独立抽样导致多评分器仍高频触发调用（10 个评分器配 `samplingRate: 25` 仍有约 94% 会话触发），降低批量评分开销应调低 **`daily_limit`** 而非 `samplingRate`[^teamai-scorers]。
 4. **配齐 `manifest/members.yaml`，且知晓 `role` 与 `team: none` 互斥**：仅配置 `manifest/roles.yaml` 而不配置 `manifest/members.yaml` 时，未设角色的成员会接收全量技能导致三大角色数据串味[^teamai-distribution]；此外 Benchmark 中带 `role:` 的 arm 需要团队资源供选择，不能同时设 `team: none`[^teamai-benchmarks]。
-5. **正确理解 `tracked_changes`、`not separated` 与未上报成员口径**：会话起止工作区有未提交修改会被 `digest` 与 `sessions-to-tasks` 拒收[^teamai-self-improvement][^teamai-benchmarks]；95% 区间跨过零时显示 `not separated` 表示样本量尚不足以区分偶然波动，应增加任务数或 `repetitions` 而非强下结论[^teamai-benchmarks]；Dashboard 团队 Token 汇总会将未上报或关闭上报的成员排除并列出，**不会按 0 拉低均值**[^teamai-dashboard]。
+5. **正确理解 `tracked_changes`、`leftOut`、`not separated` 与未上报成员口径**：`self-improvement` 会因 `tracked_changes` 拒收有未提交修改的失败会话[^teamai-self-improvement]，而 `sessions-to-tasks` 的 `session list` 则返回 8 种精确 `leftOut` 字面量（如 `started with tracked files modified`、`ended on the commit it started at` 等，从会话贡献过 learning 不会被排除）[^teamai-benchmarks]；95% 区间跨过零时显示 `not separated` 表示样本量尚不足以区分偶然波动，应增加任务数或 `repetitions` 而非强下结论[^teamai-benchmarks]；Dashboard 团队 Token 汇总会将未上报或关闭上报的成员排除并列出，**不会按 0 拉低均值**（且其窗口视图仅计 Prompt tokens，全时总计才含 output）[^teamai-dashboard]。
 6. **严禁做个人调用排行榜**：历史设计稿明确将 Contributor Leaderboard 列为 `NOT in Scope`[^design-team-intelligence]；所有度量只能聚合到 **角色（`pm`/`dev`/`qa`）、项目、工作流与资产健康度** 维度，防止 KPI 异化出刷技能次数与注水 learnings。
 
 ### 5. 建议的 4 周实施节奏（从冻结基线到首轮 ROI 复盘）
@@ -264,7 +264,7 @@ Judge the PRD artifact against ${TEAMAI_SCORER_DIR}/rubric.md and ${TEAMAI_SCORE
 
 ## 关联知识节点
 
-- 源摘要：[Benchmark、Dashboard、用量上报与评分器指南摘要](../sources/teamai-measurement-guides-summary.md) · [默认工作流与默认评分器契约摘要](../sources/teamai-workflows-and-scorers-defaults.md) · [Git 原生记忆与团队智能平台历史设计稿摘要](../sources/teamai-memory-and-intelligence-designs.md)
+- 源摘要：[Benchmark、Dashboard、用量上报与评分器指南摘要](../sources/teamai-measurement-guides-summary.md) · [Benchmarks 指南精编译](../sources/teamai-guide-benchmarks-digest.md) · [Scorers 指南精编译](../sources/teamai-guide-scorers-digest.md) · [Dashboard 指南精编译](../sources/teamai-guide-dashboard-digest.md) · [Reporting 指南精编译](../sources/teamai-guide-reporting-digest.md) · [默认工作流与默认评分器契约摘要](../sources/teamai-workflows-and-scorers-defaults.md) · [Git 原生记忆与团队智能平台历史设计稿摘要](../sources/teamai-memory-and-intelligence-designs.md)
 - 核心概念：[Workflow-First、默认评分器与自改进闭环](../concepts/workflow-scorer-self-improvement-loop.md) · [分层分发、作用域与版本固定](../concepts/layered-distribution-and-scopes.md) · [Git 原生团队记忆、Recall 排序与代码知识图谱](../concepts/git-native-memory-and-recall.md)
 - 实体与模式：[TeamAI 多工具适配生态](../entities/teamai-agent-ecosystem.md) · [执行态 TeamWiki 与规范态 OKF 知识卷的事实边界](../patterns/teamai-vs-okf-vault-boundaries.md)
 - 顶层综合：[TeamAI 架构全景综合与开放论题审计](teamai-architecture-synthesis.md) · [TeamAI 权限治理与安全边界](teamai-permissions-and-security-boundaries.md)

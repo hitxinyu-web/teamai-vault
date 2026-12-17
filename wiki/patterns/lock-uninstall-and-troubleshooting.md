@@ -3,7 +3,7 @@ title: "锁文件、诊断修复与安全卸载排坑"
 type: pattern
 description: "teamai-cli 日常运维排坑手册：锁文件 PID 自动回收与文件系统报错区分、安全卸载拒绝条件、共享分区 hooks 清理与跨团队平滑切换。"
 created: "2026-12-16"
-updated: "2026-12-16"
+updated: "2026-12-17"
 tags:
   - tool/teamai-cli
   - pattern/troubleshooting
@@ -17,7 +17,13 @@ sources:
   - id: teamai-runtime-protocol
     resource: "/raw/teamai-guide-runtime-protocol.md"
     title: "TeamAI Step Runtime Protocol Guide (zh-CN)"
-generated: { by: "knowledge-compiler/antigravity", at: "2026-12-16T06:15:00Z" }
+  - id: teamai-dashboard
+    resource: "/raw/teamai-guide-dashboard.md"
+    title: "TeamAI Dashboard Guide (zh-CN)"
+  - id: teamai-scorers
+    resource: "/raw/teamai-guide-scorers.md"
+    title: "TeamAI Scorers Guide (zh-CN)"
+generated: { by: "knowledge-compiler/antigravity", at: "2026-12-17T03:15:00Z" }
 aliases: []
 x-kc-complements:
   - "/wiki/patterns/multi-tool-delivery-and-hook-boundaries.md"
@@ -46,6 +52,10 @@ x-kc-complements:
 | 远端容器/守护进程已死导致 `close_failed` 卡住取消 | 步骤运行时无法确认清理，引擎持续持有登录锁 | 人工确认远端无残留后执行 `teamai workflow cancel <run> --release <attempt>` |
 | 卸载预览提示 `Kept for other teamai installs` | HOME 中的内置 hooks 仍被保留给其他工作区/安装 | 确认无其他安装后，先在已配置工作区运行 `teamai hooks remove`，再卸载 |
 | 切换团队后 Hermes / OpenClaw 仍残留旧 skill | 两者 user scope 与项目共用单一 skill 目录 | 确认无其他项目分发该 skill 后手动删除 |
+| `Error: Another teamai command is writing teamai-reports` 或同命令等锁超 10 秒 | `session push`、`migrate --push` 与 `pull` 并发写入 `teamai-reports` 互斥或本地 10 秒串行锁超时；归档写入失败已触发事务回滚 | 待另一写入命令结束后重试；若回滚也失败，按报错打印的备份路径手动恢复[^teamai-dashboard] |
+| 成员完全收不到会话或步骤评判任务 | 两个生效命名空间的 `scorers/<ns>/scoring.yaml` 配置了冲突的 `batch` 布尔值（不同于 `sessions`/`isolation` 最严收敛，`batch` 冲突直接死锁） | 检查活动命名空间的 `scoring.yaml` 并统一 `batch` 取值[^teamai-scorers] |
+| Windows 下 `cursor`/`workbuddy` 拒绝会话迁移，或 `teamai-finished-sessions` 缺凭据 | Windows 缺乏 `sqlite3` 会话注册机制故拒迁入；分离运行的 `attended: auto` 进程读不到仅在当前 shell 导出的凭据/URL | 在原平台导出或改用支持平台；凭据写入工具登录态、用户环境变量或 `settings.json` `env`[^teamai-dashboard][^teamai-scorers] |
+| 启用 `scoring.sessions` 后会话租约中的 rubric 被莫名删除 | 本机（含某 driver 内置）存在旧版 `teamai` CLI 抢占了评判租约 | 启用前先将本机及工具内置的 `teamai` CLI 全部升级至支持 `scoring.sessions` 的版本[^teamai-scorers] |
 
 ## 预防不变量
 1. **卸载前必先 `--dry-run`**：先执行 `teamai uninstall --dry-run` 核对将移除的受管路径、被保留的自建目录以及会阻止卸载的活动运行。[^teamai-faq]
@@ -55,7 +65,10 @@ x-kc-complements:
 ## 关联知识节点
 
 - 姐妹模式：[多工具投递路径与 Hook 等待边界](multi-tool-delivery-and-hook-boundaries.md)
+- 源摘要：[Dashboard 指南精编译](../sources/teamai-guide-dashboard-digest.md) · [Scorers 指南精编译](../sources/teamai-guide-scorers-digest.md)
 - 核心概念：[步骤运行时协议 v1](../concepts/step-runtime-protocol.md) · [分层分发、作用域与版本固定](../concepts/layered-distribution-and-scopes.md)
 
 [^teamai-faq]: TeamAI FAQ & Uninstall Guide (`raw/teamai-guide-faq.md`).
 [^teamai-runtime-protocol]: TeamAI Step Runtime Protocol Guide (`raw/teamai-guide-runtime-protocol.md`).
+[^teamai-dashboard]: TeamAI Dashboard Guide (`raw/teamai-guide-dashboard.md`).
+[^teamai-scorers]: TeamAI Scorers Guide (`raw/teamai-guide-scorers.md`).

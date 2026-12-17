@@ -3,7 +3,7 @@ title: "TeamAI 权限治理与安全边界"
 type: synthesis
 description: "系统梳理 teamai-cli v0.22.0 的五层权限治理与安全隔离模型：Git 委托授权、角色分发上限、工作流 invoke 控制、运行时凭据/只读隔离与本机作用域边界。"
 created: "2026-12-16"
-updated: "2026-12-16"
+updated: "2026-12-17"
 tags:
   - tool/teamai-cli
   - architecture/security
@@ -49,7 +49,7 @@ sources:
   - id: design-team-intelligence
     resource: "/raw/teamai-design-team-intelligence-platform.md"
     title: "Team Intelligence Platform Design"
-generated: { by: "knowledge-compiler/antigravity", at: "2026-12-16T07:55:00Z" }
+generated: { by: "knowledge-compiler/antigravity", at: "2026-12-17T03:15:00Z" }
 aliases:
   - "TeamAI Permissions & Security Boundaries"
 x-kc-extends:
@@ -148,7 +148,7 @@ sharing:
   - 通过 `unset` 显式扣留敏感变量（如宿主机 `GITHUB_TOKEN`）；`init.homeEnv` 为必填字段（缺失即以 `runtime_protocol` 拒启），强制工具使用隔离主目录而非误读宿主机真实 `~/`；声明 `ownLogins` 的预登录沙箱不复制本机登录文件。[^teamai-runtime-protocol]
 - **免权限提示（`full-access`）与沙箱强制**：
   - 当运行时定义或本机配置让工具以 `permissions: full-access` 运行时，`teamai` 在沙箱外会发出警告并把步骤隔离等级记为 `none`；标记为 `permissions: unattended` 的工作流步骤**强制要求** `requires: { isolation: sandbox, strict: true }`。[^teamai-runtime-protocol]
-  - 若团队覆写 `teamai-benchmark` 工作流时擅自移除 `strict: true`，trial 将在**不扣留凭据**的模式下运行，且依赖工具自身权限设置而非无人值守隔离。[^teamai-benchmarks]
+  - 若团队覆写 `teamai-benchmark` 工作流时擅自移除 `strict: true`，trial 将在**不扣留凭据**的模式下运行，且依赖工具自身权限设置而非无人值守隔离。启用 `strict: true` 时，基准 `trials` 步骤会**精确扣留 8 个敏感环境变量**：`GITHUB_TOKEN`、`GH_TOKEN`、`GITLAB_TOKEN`、`GL_TOKEN`、`CI_JOB_TOKEN`、`SSH_AUTH_SOCK`、`GIT_ASKPASS`、`SSH_ASKPASS`。[^teamai-benchmarks]
 - **`confinedPrompt` 单目录只读与路径脱敏**：
   - 能够将 Agent 严格限制在单一目录读文件的运行时，在 `init` 返回 `"confinedPrompt": true` 及 `can.confined` 列表；引擎下发的 `prompt` 携带 `confined.dir`、`level` 与 `access: "read"`，运行时在 `finished` 中必须报告实际保持的级别与权限（高于声称或低于要求均触发 `confined_failed`）。[^teamai-runtime-protocol]
   - 容器挂载时应将 `dir` 映射至中性只读路径（如 `/evidence`），并同步改写 `cwd` 与提示词中的路径，防止空上级目录暴露宿主机用户名或项目名。[^teamai-runtime-protocol]
@@ -171,6 +171,8 @@ sharing:
 - **本机文件权限、隐私脱敏与锁安全**：
   - Hook 竞争锁超时写出的 `*.pending-<id>.jsonl` 强制设为 `0600` 权限，仅对本用户可读。[^design-team-intelligence]
   - `session push --scrub` 自动将本地仓储、主目录与临时目录路径改写为 `<repo>`、`~` 与 `<tmp>`；评审推理详情 `<dataHome>/scores/reasoning/` **永远不会发布**至 `teamai-reports`。[^teamai-dashboard][^teamai-scorers]
+  - 步骤会话 `out/` 产物随 `--drain` 归档时受大小与敏感过滤约束：仅文本白名单文件经脱敏上传（单文件上限 `1 MiB`、单步上限 `10 MiB`），非文本、非 UTF-8 或超过 `64 MiB` 的文件**仅上传元数据**（名称、类型、大小、SHA-256），正文绝不离开本机。[^teamai-scorers]
+  - **Dashboard 浏览器 HITL 与页面级隐私红线**：在 Agent 会话内启动的 Dashboard 会标记 `agent: true` 并**禁止批准必需审批**；后端校验 `Origin` 头可拦截跨站请求与无头 `curl`，但**不能阻止本机脚本伪造 `Origin` 头**。Dashboard 各页面（会话共享、工作流运行、评分器、基准测试、资源、会话产出）均严守不展示提示词正文、diff、转录、评审推理、MCP 环境变量值与本地路径。[^teamai-dashboard]
   - 锁故障区分进程死锁与操作系统权限报错（`Cannot acquire lock`）；运行时清理失败返回 `close_failed` 时**持续持锁**，禁止直接销毁登录状态，必须经人工确认后 `--release` 释放，防止孤儿容器继续消耗凭证。[^teamai-faq][^teamai-runtime-protocol]
 
 ---
@@ -178,7 +180,7 @@ sharing:
 ### 6. 诚实安全边界与常见误区（What TeamAI Does NOT Enforce）
 
 1. **`manifest/members.yaml` 不是操作系统的强制访问控制（MAC）**：上游文档明确指出，因为 Agent 以成员本人操作系统账号运行，本机进程理论上仍可修改本地配置文件或 CLI 自身；`members.yaml` 的核心价值是把角色分配变为**可审计、经 PR 评审的团队决策**。[^teamai-distribution]
-2. **强隔离必须依赖外部沙箱**：需要对高敏代码或凭据实施硬边界隔离的无人值守任务，必须在受控容器/云沙箱中运行（`--sandbox` + `strict: true`），不可把本机 `host` 驱动当作安全边界。[^teamai-runtime-protocol][^teamai-benchmarks]
+2. **强隔离必须依赖外部沙箱（含本机 Benchmark 泄题警示）**：需要对高敏代码或凭据实施硬边界隔离的无人值守任务，必须在受控容器/云沙箱中运行（`--sandbox` + `strict: true`），不可把本机 `host` 驱动当作安全边界。且本机运行 Benchmark 时**主目录保持原样**（不剥离登录态/MCP），本机团队检出及 trial 旁安装副本包含 `benchmarks/` 与 check 文件，能搜索本机的 Agent **可能找到这些文件导致泄题**。[^teamai-runtime-protocol][^teamai-benchmarks]
 3. **不替代企业级 IAM 与密钥管理**：`teamai` 不内置用户认证、SSO 或 Vault；仓库访问控制、分支保护与 Secret 轮换仍由 Git 平台与 CI Secret Manager 承担。[^teamai-distribution][^teamai-self-improvement]
 4. **本地日志留存提示**：虽然 `scores/reasoning/` 与 `requests.jsonl`（保留 90 天）不上传团队仓库，但仍保存在成员本机磁盘上（执行最后一次 `teamai uninstall` 时会清理请求日志）。[^teamai-scorers][^teamai-dashboard]
 
@@ -190,7 +192,7 @@ sharing:
 ## 关联知识节点
 
 - 核心概念：[分层分发、作用域与版本固定](../concepts/layered-distribution-and-scopes.md) · [步骤运行时协议 v1 (Step Runtime Protocol)](../concepts/step-runtime-protocol.md) · [Workflow-First、默认评分器与自改进闭环](../concepts/workflow-scorer-self-improvement-loop.md) · [TeamAI 三层能力体系与双通道流转](../concepts/three-layer-teamai-architecture.md)
-- 源摘要：[默认工作流与默认评分器契约摘要](../sources/teamai-workflows-and-scorers-defaults.md) · [Benchmark、Dashboard、用量上报与评分器指南摘要](../sources/teamai-measurement-guides-summary.md)
+- 源摘要：[默认工作流与默认评分器契约摘要](../sources/teamai-workflows-and-scorers-defaults.md) · [Benchmark、Dashboard、用量上报与评分器指南摘要](../sources/teamai-measurement-guides-summary.md) · [Benchmarks 指南精编译](../sources/teamai-guide-benchmarks-digest.md) · [Scorers 指南精编译](../sources/teamai-guide-scorers-digest.md) · [Dashboard 指南精编译](../sources/teamai-guide-dashboard-digest.md) · [Reporting 指南精编译](../sources/teamai-guide-reporting-digest.md)
 - 实体与模式：[TeamAI 多工具适配生态](../entities/teamai-agent-ecosystem.md) · [锁文件、诊断修复与安全卸载排坑](../patterns/lock-uninstall-and-troubleshooting.md)
 - 顶层综合：[TeamAI 架构全景综合与开放论题审计](teamai-architecture-synthesis.md) · [TeamAI 组织提效量化与多角色基线建立指南](teamai-effectiveness-measurement-and-baseline.md)
 
