@@ -36,7 +36,19 @@ sources:
   - id: design-team-intelligence
     resource: "/raw/teamai-design-team-intelligence-platform.md"
     title: "Team Intelligence Platform Design"
-generated: { by: "knowledge-compiler/antigravity", at: "2026-12-17T03:22:00Z" }
+  - id: teamai-runtime-sandbox
+    resource: "/raw/teamai-guide-runtime-sandbox.md"
+    title: "TeamAI Sandbox Runtime Guide (zh-CN)"
+  - id: teamai-workflow-advanced
+    resource: "/raw/teamai-guide-workflow-advanced.md"
+    title: "TeamAI Advanced Workflow Guide (zh-CN)"
+  - id: teamai-sharing
+    resource: "/raw/teamai-guide-sharing.md"
+    title: "TeamAI Sharing Guide (zh-CN)"
+  - id: teamai-reference
+    resource: "/raw/teamai-guide-reference.md"
+    title: "TeamAI Reference Guide (zh-CN)"
+generated: { by: "knowledge-compiler/antigravity", at: "2026-12-17T04:12:00Z" }
 aliases:
   - "TeamAI Effectiveness & Baseline Guide"
 x-kc-extends:
@@ -296,6 +308,149 @@ Judge the PRD artifact against ${TEAMAI_SCORER_DIR}/rubric.md and ${TEAMAI_SCORE
 4. **Rubric 迭代配对保留与空跑验证**：仅修改提示词或标签 `description` **不会破坏已有人工标签配对**（可直接校验新版 Rubric 的 Judge-Human 一致率），修改标签 `value` 或 `passingScore`/分值则必须重标；`teamai-routing` 修改某个 skill 的 `description` 不换 rubric 哈希；新写评分器可用 `teamai score --scorer ./path.md`（`teamai-try-scorer` 自动附带 `control: true` 空跑对照）防止“空跑也判通过”。[^teamai-scorers]
 5. **轻量 API 与跨面板口径对齐**：免建平台可用脚本直读 `GET /api/tokens?days=30`、`/api/workspaces`、`/api/tokens/team?days=30&workspace=<id>`，但必须显式对齐三类口径差异——`Token 与费用`（UTC 窗口 + 团队视图不含 output）vs. `本地评分健康`（本地日期 + 排除失败评审）vs. `Session Outcomes`（PR 归因存在 `6h` `idle` 滞后 + 同时产出 PR 与 learning 计入两行不可相加）。[^teamai-dashboard][^teamai-reporting]
 
+#### 8.5 首轮试点最小可拷贝配置包（5 篇 P0 底座 × §7/§8 收口）
+
+本小节将 [Sandbox 运行时指南精编译](../sources/teamai-guide-runtime-sandbox-digest.md)、[Workflow 进阶指南精编译](../sources/teamai-guide-workflow-advanced-digest.md)、[Sharing 指南精编译](../sources/teamai-guide-sharing-digest.md) 与 [Reference 配置参考精编译](../sources/teamai-guide-reference-digest.md) 的工程契约收口为可直接拷贝上线的 MVP Pilot 最小配置包。
+
+##### A. 月度基准真沙箱选型红线表（5 秒避坑）
+
+| 运行后端 / 形态 | 实际 `isolation` 等级 | 月度正式基准准入 | 关键限制与排坑要点[^teamai-runtime-sandbox] |
+| :--- | :--- | :--- | :--- |
+| **`docker`（Docker Desktop 或 Linux Engine `26.0.0+`/`25.0.5`/`23.0.11`，镜像含 `node`/`git`/`tzdata`）** | **`sandbox`**（带过滤代理） | **推荐准入** | 缺 `node` 或老版本 Docker（CVE-2024-29018）直接降级 `worktree`；Linux Engine 无 `host.docker.internal`，网关地址禁填 `localhost` |
+| **`sbx`（Docker Sandboxes microVM）** | **`sandbox`** | **条件准入**（不作评判） | **不支持容器内评判**，必须配 `tools` 兜底跑评判器；严格步骤显式 `env -u GH_TOKEN` 并扣留 `HOME`/`XDG_*`/`SBX_*`/`DOCKER_*` |
+| **`vercel`** | **`sandbox`** | **条件准入**（无内网依赖） | 完全无法连宿主机（`localhost` 报 `bad_option`）；`timeout` 限 `1m`–`5h`，单步限时须 `<= 4h55m` |
+| **Colima / Lima / Rancher VM 内 Docker、`podman`、`seatbelt`、`bwrap`** | **`worktree`** | **禁止用于正式基准** | 均无法提供严格隔离网络/沙箱，会被 `requires: { isolation: sandbox }` 拒绝或降级 |
+| **原生 Windows（带盘符路径）** | 不支持 | **禁止用于沙箱基准** | 当前版本所有沙箱 `init` 均报 `sandbox_unavailable`；须改用 WSL2 或 Linux CI Runner |
+
+##### B. 最小可拷贝团队仓库配置（6 个核心片段）
+
+1. **`teamai.yaml`**（双边关闭无人值守默认自动发布 + 角色/项目交集收窄）：[^teamai-sharing][^teamai-reference]
+
+```yaml
+sharing:
+  namespaceMerge: intersect
+  recall:
+    enabled: false
+sessions:
+  publish:
+    attended: ask
+    unattended: off
+workflows:
+  retention: 14d
+  driver: local
+```
+
+2. **`manifest/roles.yaml` + `manifest/members.yaml`**（仅开 `dev`/`qa` 并在 CI 显式登记 Runner）：[^teamai-distribution]
+
+```yaml
+# manifest/roles.yaml
+roles:
+  - id: dev
+    resources: { knowledge: [dev], skills: [dev], scorers: [dev], benchmarks: [dev] }
+  - id: qa
+    resources: { knowledge: [qa], skills: [qa], scorers: [qa], benchmarks: [qa] }
+```
+
+```yaml
+# manifest/members.yaml
+version: 1
+members:
+  alice: [dev]
+  bob: [qa]
+  ci-runner: [dev, qa]   # 必须匹配 CI 的 git config user.name
+default: []
+```
+
+3. **`scorers/scoring.yaml`**（双边关闭无人值守会话评判 + 统一 `batch` 防命名空间死锁）：[^teamai-scorers][^teamai-reference]
+
+```yaml
+sessions:
+  attended: off
+  unattended: off
+daily_limit: 10
+skill_routing: false
+recall_adoption: false
+batch: true
+isolation: verified
+```
+
+4. **`models/aliases.yaml`**（别名须符合 `[a-z][a-z0-9-]*`，月度内冻结防跨月断配）：[^teamai-sharing]
+
+```yaml
+aliases:
+  pilot-strong:
+    claude: { model: opus, effort: high }
+    codex: { model: gpt-6-sol, effort: high }
+  pilot-judge:
+    claude: sonnet
+    codex: gpt-6-sol
+```
+
+5. **`sandboxes/pilot-ci.yaml` + `drivers/pilot-ci.yaml`**（`options` 仅允许 `max_parallel` 与 `credentials`）：[^teamai-runtime-sandbox]
+
+```yaml
+# sandboxes/pilot-ci.yaml
+provider: docker
+image: ghcr.io/acme/teamai-pilot-agent:1
+warm:
+  cache: [package.json, package-lock.json]
+  prepare: "npm ci --ignore-scripts"
+```
+
+```yaml
+# drivers/pilot-ci.yaml
+schemaVersion: v1alpha1
+name: pilot-ci
+tool: claude
+runtimes:
+  - use: sandbox
+    sandbox: pilot-ci
+    options:
+      max_parallel: 2
+      credentials:
+        CLAUDE_CODE_OAUTH_TOKEN: env:CLAUDE_CODE_OAUTH_TOKEN
+        OPENAI_API_KEY: env:OPENAI_API_KEY
+  - use: tools   # 兜底执行仅支持宿主环境变量评判的步骤
+```
+
+6. **`benchmarks/qa/baseline/tasks/defect-01.yaml`**（测试 03 无需 `solutionCommit` 的缺陷检出任务原型）：[^teamai-benchmarks]
+
+```yaml
+schemaVersion: v1alpha1
+title: "Detect seeded idempotency and null-guard regression"
+startingCommit: "0123456789abcdef0123456789abcdef01234567"
+prompt: |
+  Review the recent diff in the checkout and report any defect that breaks idempotency or null safety.
+check:
+  add:
+    - from: checks/verify-seeded-defects.sh
+      to: tests/verify-seeded-defects.sh
+  protect:
+    - tests/verify-seeded-defects.sh
+  run: bash tests/verify-seeded-defects.sh
+successCriteria: |
+  Identify the exact root cause and affected files without false-positive defects.
+```
+> 注意：`setup` 在写入 `check.add` **之后**运行，严禁含 `git clean -fdx`；`check.protect` 严禁包含 `setup` 构建目录、Git LFS / `eol=crlf` 文件或子模块。[^teamai-benchmarks]
+
+##### C. CI Runner 本机配置与月度标准命令
+
+```yaml
+# CI Runner 本机 ~/.teamai/config.yaml（注意：workflows.allow 若填错格式会锁死全部工作流命令）
+workflows:
+  max_parallel: 2
+  sandbox: true
+  idle_timeout: 5m
+```
+
+```bash
+# 月度固定基准标准执行序列（隔离 Linux CI Runner）
+teamai pull && teamai doctor
+teamai benchmark run dev/baseline --driver pilot-ci --sandbox --fail-on-regression > dev-done.json
+teamai benchmark run qa/baseline --driver pilot-ci --sandbox --fail-on-regression > qa-done.json
+TEAMAI_MODE=unattended teamai score --drain
+```
+
 ## 开放论题验证
 
 1. **对 [purpose.md](../../purpose.md) Thesis 1 的增量验证**：本次增量纳管并编译了 `benchmarks.md`、`dashboard.md`、`reporting.md`、`scorers.md` 四份一手高密度指南（共约 240 KB 原文），将其中的统计区间语义、成本核算规则、隔离级别与会话成果口诀收拢为跨角色可执行方案，进一步验证了大型 CLI 文档编译后的检索与决策压缩效用。
@@ -303,7 +458,7 @@ Judge the PRD artifact against ${TEAMAI_SCORER_DIR}/rubric.md and ${TEAMAI_SCORE
 
 ## 关联知识节点
 
-- 源摘要：[Benchmark、Dashboard、用量上报与评分器指南摘要](../sources/teamai-measurement-guides-summary.md) · [Benchmarks 指南精编译](../sources/teamai-guide-benchmarks-digest.md) · [Scorers 指南精编译](../sources/teamai-guide-scorers-digest.md) · [Dashboard 指南精编译](../sources/teamai-guide-dashboard-digest.md) · [Reporting 指南精编译](../sources/teamai-guide-reporting-digest.md) · [默认工作流与默认评分器契约摘要](../sources/teamai-workflows-and-scorers-defaults.md) · [Git 原生记忆与团队智能平台历史设计稿摘要](../sources/teamai-memory-and-intelligence-designs.md)
+- 源摘要：[Benchmark、Dashboard、用量上报与评分器指南摘要](../sources/teamai-measurement-guides-summary.md) · [Benchmarks 指南精编译](../sources/teamai-guide-benchmarks-digest.md) · [Scorers 指南精编译](../sources/teamai-guide-scorers-digest.md) · [Dashboard 指南精编译](../sources/teamai-guide-dashboard-digest.md) · [Reporting 指南精编译](../sources/teamai-guide-reporting-digest.md) · [Sandbox 运行时指南精编译](../sources/teamai-guide-runtime-sandbox-digest.md) · [Workflow 进阶指南精编译](../sources/teamai-guide-workflow-advanced-digest.md) · [Sharing 指南精编译](../sources/teamai-guide-sharing-digest.md) · [Reference 配置参考精编译](../sources/teamai-guide-reference-digest.md) · [默认工作流与默认评分器契约摘要](../sources/teamai-workflows-and-scorers-defaults.md) · [Git 原生记忆与团队智能平台历史设计稿摘要](../sources/teamai-memory-and-intelligence-designs.md)
 - 核心概念：[Workflow-First、默认评分器与自改进闭环](../concepts/workflow-scorer-self-improvement-loop.md) · [分层分发、作用域与版本固定](../concepts/layered-distribution-and-scopes.md) · [Git 原生团队记忆、Recall 排序与代码知识图谱](../concepts/git-native-memory-and-recall.md)
 - 实体与模式：[TeamAI 多工具适配生态](../entities/teamai-agent-ecosystem.md) · [执行态 TeamWiki 与规范态 OKF 知识卷的事实边界](../patterns/teamai-vs-okf-vault-boundaries.md)
 - 顶层综合：[TeamAI 架构全景综合与开放论题审计](teamai-architecture-synthesis.md) · [TeamAI 权限治理与安全边界](teamai-permissions-and-security-boundaries.md)
@@ -316,3 +471,7 @@ Judge the PRD artifact against ${TEAMAI_SCORER_DIR}/rubric.md and ${TEAMAI_SCORE
 [^teamai-self-improvement]: TeamAI Self-Improvement Guide (`raw/teamai-guide-self-improvement.md`).
 [^teamai-knowledge]: TeamAI Team Context Guide (`raw/teamai-guide-knowledge.md`).
 [^design-team-intelligence]: Team Intelligence Platform Design (`raw/teamai-design-team-intelligence-platform.md`).
+[^teamai-runtime-sandbox]: TeamAI Sandbox Runtime Guide (`raw/teamai-guide-runtime-sandbox.md`).
+[^teamai-workflow-advanced]: TeamAI Advanced Workflow Guide (`raw/teamai-guide-workflow-advanced.md`).
+[^teamai-sharing]: TeamAI Sharing Guide (`raw/teamai-guide-sharing.md`).
+[^teamai-reference]: TeamAI Reference Guide (`raw/teamai-guide-reference.md`).

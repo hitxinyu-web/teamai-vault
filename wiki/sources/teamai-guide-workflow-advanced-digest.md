@@ -86,6 +86,6 @@ x-kc-corroborates:
 ## 关联知识节点
 
 - 基础工作流与核心概念：[Workflow 基础指南精编译](teamai-guide-workflow-digest.md) · [步骤运行时协议 v1 (Step Runtime Protocol)](../concepts/step-runtime-protocol.md) · [Workflow-First、默认评分器与自改进闭环](../concepts/workflow-scorer-self-improvement-loop.md)
-- 沙箱与安全边界：[Sandbox 运行时指南精编译](teamai-guide-runtime-sandbox-digest.md) · [Benchmarks 指南精编译](teamai-guide-benchmarks-digest.md) · [TeamAI 权限治理与安全边界](../synthesis/teamai-permissions-and-security-boundaries.md)
+- 沙箱与安全边界：[Sandbox 运行时指南精编译](teamai-guide-runtime-sandbox-digest.md) · [Benchmarks 指南精编译](teamai-guide-benchmarks-digest.md) · [TeamAI 权限治理与安全边界](../synthesis/teamai-permissions-and-security-boundaries.md) · [TeamAI 组织提效量化与多角色基线建立指南](../synthesis/teamai-effectiveness-measurement-and-baseline.md)
 
 [^teamai-workflow-advanced]: TeamAI Advanced Workflow Guide (`raw/teamai-guide-workflow-advanced.md`).

@@ -95,6 +95,6 @@ x-kc-corroborates:
 ## 关联知识节点
 
 - 核心概念与分发：[分层分发、作用域与版本固定](../concepts/layered-distribution-and-scopes.md) · [Sharing 指南精编译](teamai-guide-sharing-digest.md)
-- 量化与运维：[Benchmarks 指南精编译](teamai-guide-benchmarks-digest.md) · [Scorers 指南精编译](teamai-guide-scorers-digest.md) · [Dashboard 指南精编译](teamai-guide-dashboard-digest.md) · [Reporting 指南精编译](teamai-guide-reporting-digest.md)
+- 量化与运维：[Benchmarks 指南精编译](teamai-guide-benchmarks-digest.md) · [Scorers 指南精编译](teamai-guide-scorers-digest.md) · [Dashboard 指南精编译](teamai-guide-dashboard-digest.md) · [Reporting 指南精编译](teamai-guide-reporting-digest.md) · [TeamAI 组织提效量化与多角色基线建立指南](../synthesis/teamai-effectiveness-measurement-and-baseline.md)
 
 [^teamai-reference]: TeamAI Reference Guide (`raw/teamai-guide-reference.md`).

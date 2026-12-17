@@ -67,7 +67,7 @@ description: "Tencent teamai-cli (v0.22.0) 公开纯净室 OKF v0.3 知识卷总
 | 综合文档 | 深度 · Diátaxis | 核心发现 |
 | :--- | :--- | :--- |
 | [TeamAI 架构全景综合与开放论题审计](wiki/synthesis/teamai-architecture-synthesis.md) | `l3` · `explanation` | 全景 Mermaid 架构图、历史设计稿 vs v0.22.0 演进审计与 3 条开放论题首轮验证。 |
-| [TeamAI 组织提效量化与多角色基线建立指南](wiki/synthesis/teamai-effectiveness-measurement-and-baseline.md) | `l2` · `explanation` | 三层归因漏斗、三轨基线建立打法、产/研/测角色矩阵、6 项工程防线、研/测首轮试点 Top 3 及 §8 精编译碰撞工程护栏。 |
+| [TeamAI 组织提效量化与多角色基线建立指南](wiki/synthesis/teamai-effectiveness-measurement-and-baseline.md) | `l2` · `explanation` | 三层归因漏斗、三轨基线建立打法、产/研/测角色矩阵、6 项工程防线、研/测首轮试点 Top 3 及 §8 工程护栏与最小可拷贝配置包。 |
 | [TeamAI 权限治理与安全边界](wiki/synthesis/teamai-permissions-and-security-boundaries.md) | `l2` · `explanation` | 五层权限治理模型：Git 委托授权、`members.yaml`、`invoke` 控制、凭据/只读隔离与诚实安全边界。 |
 | [TeamWiki 全生命周期实操与 CLI 速查指南](wiki/synthesis/teamwiki-usage-and-cli-reference.md) | `l2` · `reference` | TeamWiki Layer 2 目录契约、图谱边语义、四阶段 CLI 实操速查与常见排坑护栏。 |
 
