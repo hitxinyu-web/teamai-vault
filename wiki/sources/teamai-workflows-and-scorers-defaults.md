@@ -45,7 +45,7 @@ x-kc-corroborates:
 ## 关联知识节点
 
 - 核心概念：[Workflow-First、默认评分器与自改进闭环](../concepts/workflow-scorer-self-improvement-loop.md) · [Git 原生团队记忆、Recall 排序与代码知识图谱](../concepts/git-native-memory-and-recall.md)
-- 源摘要：[TeamAI CLI 工程契约与架构红线摘要 (AGENTS.md)](teamai-engineering-contract.md) · [Benchmark、Dashboard、用量上报与评分器指南摘要](teamai-measurement-guides-summary.md) · [Scorers 指南精编译](teamai-guide-scorers-digest.md) · [Benchmarks 指南精编译](teamai-guide-benchmarks-digest.md)
+- 源摘要：[TeamAI CLI 工程契约与架构红线摘要 (AGENTS.md)](teamai-engineering-contract.md) · [Benchmark、Dashboard、用量上报与评分器指南摘要](teamai-measurement-guides-summary.md) · [Scorers 指南精编译](teamai-guide-scorers-digest.md) · [Benchmarks 指南精编译](teamai-guide-benchmarks-digest.md) · [Workflow 基础指南精编译](teamai-guide-workflow-digest.md) · [Workflow 进阶指南精编译](teamai-guide-workflow-advanced-digest.md)
 - 顶层综合：[TeamAI 组织提效量化与多角色基线建立指南](../synthesis/teamai-effectiveness-measurement-and-baseline.md)
 
 [^teamai-workflows-readme]: TeamAI Default Workflows README (`raw/teamai-workflows-README.md`).

@@ -70,6 +70,7 @@ sequenceDiagram
 ## 关联知识节点
 
 - 核心概念：[Workflow-First、默认评分器与自改进闭环](workflow-scorer-self-improvement-loop.md) · [分层分发、作用域与版本固定](layered-distribution-and-scopes.md)
+- 源摘要：[Sandbox 运行时指南精编译](../sources/teamai-guide-runtime-sandbox-digest.md) · [Workflow 进阶指南精编译](../sources/teamai-guide-workflow-advanced-digest.md)
 - 实体档案：[TeamAI 多工具适配生态](../entities/teamai-agent-ecosystem.md)
 - 工程模式：[锁文件、诊断修复与安全卸载排坑](../patterns/lock-uninstall-and-troubleshooting.md)
 - 顶层综合：[TeamAI 权限治理与安全边界](../synthesis/teamai-permissions-and-security-boundaries.md)

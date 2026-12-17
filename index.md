@@ -23,6 +23,11 @@ description: "Tencent teamai-cli (v0.22.0) 公开纯净室 OKF v0.3 知识卷总
 | [Scorers 指南精编译（评分器契约、三阶段预判、策略收敛与隔离矩阵）](wiki/sources/teamai-guide-scorers-digest.md) | `l2` · `reference` | `scorers.md`（995 行）逐行精编译：`deliver: pr` 三阶段预判、`scoring.yaml` 与 `batch` 陷阱、`--drain` 6 步与 9 覆写拒收码。 |
 | [Dashboard 指南精编译（多页签视图、API、资源分层与会话同步迁移）](wiki/sources/teamai-guide-dashboard-digest.md) | `l2` · `reference` | `dashboard.md`（558 行）逐行精编译：3 组侧栏 IA、3 个 JSON API、`requests.jsonl` Schema、13+ 平台会话迁移与 10 秒串行锁。 |
 | [Reporting 指南精编译（使用统计上报、周报、运行模式与会话产出契约）](wiki/sources/teamai-guide-reporting-digest.md) | `l2` · `reference` | `reporting.md`（129 行）逐行精编译：三层开关、`teamai digest` 周报、`outcomes` 4 类判定去重与 4 种技能调用识别文法。 |
+| [Sandbox 运行时指南精编译（隔离容器、凭据边界与 CI 基准沙箱）](wiki/sources/teamai-guide-runtime-sandbox-digest.md) | `l2` · `reference` | `runtime-sandbox.md`（675 行）逐行精编译：6 大 Provider 隔离级别、预热镜像、8 个限制、localhost 改写与 18 项错误码。 |
+| [Workflow 基础指南精编译（声明式编排、运行模式、默认工作流与跨机交接）](wiki/sources/teamai-guide-workflow-digest.md) | `l2` · `reference` | `workflow.md`（1,534 行）逐行精编译：YAML 全 Schema、5 种 `workspace`、审批与 7 级工具解析、21 默认工作流与跨机交接。 |
+| [Workflow 进阶指南精编译（隔离运行、限制契约、finally 关卡与自定义驱动）](wiki/sources/teamai-guide-workflow-advanced-digest.md) | `l3` · `reference` | `workflow-advanced.md`（2,170 行）逐行精编译：并行/`for_each`/循环/`finally`、`clone`/`role`/`isolated_run`、`--prepare` 与 `fleet`。 |
+| [Sharing 指南精编译（模型别名、会话发布策略、凭据与共享资产契约）](wiki/sources/teamai-guide-sharing-digest.md) | `l2` · `reference` | `sharing.md`（848 行）逐行精编译：`models/aliases.yaml`、`sessions.publish`、Env 按目录加载、Hooks/MCP 分发与 12 保留标记名。 |
+| [Reference 配置参考精编译（成员设置、环境变量、优先级与本地目录契约）](wiki/sources/teamai-guide-reference-digest.md) | `l2` · `reference` | `reference.md`（462 行）逐行精编译：5 级成员设置解析、14 项成员键、`tools/` 实例校验、20+ 工具环境变量与 `~/.teamai` 布局。 |
 
 ---
 

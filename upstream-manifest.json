@@ -1,6 +1,6 @@
 {
   "manifest_version": "1.1",
-  "synced_at": "2026-12-16T07:40:00Z",
+  "synced_at": "2026-12-17T03:50:00Z",
   "upstreams": {
     "teamai": {
       "repo": "https://github.com/Tencent/teamai-cli.git",
@@ -23,16 +23,11 @@
       "docs/guide/zh-CN/http-contract.md",
       "docs/guide/zh-CN/member-guide.md",
       "docs/guide/zh-CN/providers.md",
-      "docs/guide/zh-CN/reference.md",
       "docs/guide/zh-CN/runtime-paseo.md",
-      "docs/guide/zh-CN/runtime-sandbox.md",
       "docs/guide/zh-CN/runtime-t3.md",
-      "docs/guide/zh-CN/sharing.md",
       "docs/guide/zh-CN/skill.md",
       "docs/guide/zh-CN/team-culture.md",
-      "docs/guide/zh-CN/windows.md",
-      "docs/guide/zh-CN/workflow-advanced.md",
-      "docs/guide/zh-CN/workflow.md"
+      "docs/guide/zh-CN/windows.md"
     ]
   },
   "files": [
@@ -149,6 +144,36 @@
       "upstream_path": "docs/guide/zh-CN/scorers.md",
       "local_path": "raw/teamai-guide-scorers.md",
       "sha256": "2d615469ad175c4da6a3858e96896edfed6cf5cb86bfd5ec794a441d68629d64"
+    },
+    {
+      "upstream": "teamai",
+      "upstream_path": "docs/guide/zh-CN/runtime-sandbox.md",
+      "local_path": "raw/teamai-guide-runtime-sandbox.md",
+      "sha256": "8fa0b2395585fa9991266ecf8a158bd7947def39368e7a98fcbf02cc661d8a00"
+    },
+    {
+      "upstream": "teamai",
+      "upstream_path": "docs/guide/zh-CN/workflow.md",
+      "local_path": "raw/teamai-guide-workflow.md",
+      "sha256": "69a1f48d6f6e8e26248d1e37174a62273c73732c7a9ecfa513069810fa076bf9"
+    },
+    {
+      "upstream": "teamai",
+      "upstream_path": "docs/guide/zh-CN/workflow-advanced.md",
+      "local_path": "raw/teamai-guide-workflow-advanced.md",
+      "sha256": "9ea6b1c95daf109e4afb86eccfc71cea851200a1d90706b4c9e898b4e27b7b6c"
+    },
+    {
+      "upstream": "teamai",
+      "upstream_path": "docs/guide/zh-CN/sharing.md",
+      "local_path": "raw/teamai-guide-sharing.md",
+      "sha256": "4b83e148d4d7e016c14c1a9ef1c15ab5e3c3359bfdf4430608b9c03630e5debc"
+    },
+    {
+      "upstream": "teamai",
+      "upstream_path": "docs/guide/zh-CN/reference.md",
+      "local_path": "raw/teamai-guide-reference.md",
+      "sha256": "f99c7bbc62221c6bdffad3e6921faa1901d9fd25d411589e5947c7eb201bb861"
     }
   ]
 }
