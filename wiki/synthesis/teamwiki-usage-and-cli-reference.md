@@ -3,7 +3,7 @@ title: "TeamWiki 全生命周期实操与 CLI 速查指南"
 type: synthesis
 description: "系统梳理 teamai-cli v0.22.0 TeamWiki 的 Layer 2 定位、目录契约、图谱边语义、四阶段全生命周期 CLI 实操速查（import / codebase / recall / ci extract-mr / dashboard）与常见排坑约束。"
 created: "2026-12-16"
-updated: "2026-12-16"
+updated: "2026-12-17"
 tags:
   - tool/teamai-cli
   - standard/okf
@@ -25,7 +25,7 @@ sources:
   - id: design-git-native-memory
     resource: "/raw/teamai-design-git-native-memory.md"
     title: "Git-Native Memory System Design"
-generated: { by: "knowledge-compiler/antigravity", at: "2026-12-16T10:05:00Z" }
+generated: { by: "knowledge-compiler/antigravity", at: "2026-12-17T04:22:00Z" }
 aliases:
   - "TeamWiki Usage & CLI Reference"
   - "TeamWiki 实操速查"

@@ -131,6 +131,6 @@ x-kc-corroborates:
 
 - 导览总纲：[Benchmark、Dashboard、用量上报与评分器指南摘要](teamai-measurement-guides-summary.md) · [默认工作流与默认评分器契约摘要](teamai-workflows-and-scorers-defaults.md)
 - 姊妹精编译：[Scorers 指南精编译](teamai-guide-scorers-digest.md) · [Dashboard 指南精编译](teamai-guide-dashboard-digest.md)
-- 核心概念与综合：[Workflow-First、默认评分器与自改进闭环](../concepts/workflow-scorer-self-improvement-loop.md) · [TeamAI 组织提效量化与多角色基线建立指南](../synthesis/teamai-effectiveness-measurement-and-baseline.md) · [TeamAI 权限治理与安全边界](../synthesis/teamai-permissions-and-security-boundaries.md)
+- 核心概念与综合：[Workflow-First、默认评分器与自改进闭环](../concepts/workflow-scorer-self-improvement-loop.md) · [TeamAI 多工具适配生态](../entities/teamai-agent-ecosystem.md) · [TeamAI 组织提效量化与多角色基线建立指南](../synthesis/teamai-effectiveness-measurement-and-baseline.md) · [TeamAI 权限治理与安全边界](../synthesis/teamai-permissions-and-security-boundaries.md)
 
 [^teamai-benchmarks]: TeamAI Benchmarks Guide (`raw/teamai-guide-benchmarks.md`).

@@ -28,6 +28,8 @@ description: "Tencent teamai-cli (v0.22.0) 公开纯净室 OKF v0.3 知识卷总
 | [Workflow 进阶指南精编译（隔离运行、限制契约、finally 关卡与自定义驱动）](wiki/sources/teamai-guide-workflow-advanced-digest.md) | `l3` · `reference` | `workflow-advanced.md`（2,170 行）逐行精编译：并行/`for_each`/循环/`finally`、`clone`/`role`/`isolated_run`、`--prepare` 与 `fleet`。 |
 | [Sharing 指南精编译（模型别名、会话发布策略、凭据与共享资产契约）](wiki/sources/teamai-guide-sharing-digest.md) | `l2` · `reference` | `sharing.md`（848 行）逐行精编译：`models/aliases.yaml`、`sessions.publish`、Env 按目录加载、Hooks/MCP 分发与 12 保留标记名。 |
 | [Reference 配置参考精编译（成员设置、环境变量、优先级与本地目录契约）](wiki/sources/teamai-guide-reference-digest.md) | `l2` · `reference` | `reference.md`（462 行）逐行精编译：5 级成员设置解析、14 项成员键、`tools/` 实例校验、20+ 工具环境变量与 `~/.teamai` 布局。 |
+| [Distribution 分发机制指南精编译（作用域、版本固定、团队脚本与角色交集）](wiki/sources/teamai-guide-distribution-digest.md) | `l2` · `reference` | `distribution.md`（387 行）逐行精编译：`--team-ref`、多仓 3 层扫仓、`claudemd`/`agentsmd`、5 团队脚本与 `namespaceMerge: intersect`。 |
+| [Self-Improvement 指南精编译（失败筛选、回归 PR 证明与拒绝原因矩阵）](wiki/sources/teamai-guide-self-improvement-digest.md) | `l2` · `reference` | `self-improvement.md`（300 行）逐行精编译：回归 PR 证据、30 天 `digest --json`、3 文件 CI `jq -e` 门禁与 6 类 `refused` 矩阵。 |
 
 ---
 

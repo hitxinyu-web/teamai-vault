@@ -69,7 +69,7 @@ flowchart LR
 ## 关联知识节点
 
 - 核心概念：[TeamAI 三层能力体系与双通道流转](three-layer-teamai-architecture.md) · [步骤运行时协议 v1](step-runtime-protocol.md)
-- 源摘要：[Sharing 指南精编译](../sources/teamai-guide-sharing-digest.md) · [Reference 配置参考精编译](../sources/teamai-guide-reference-digest.md)
+- 源摘要：[Distribution 分发机制指南精编译](../sources/teamai-guide-distribution-digest.md) · [Sharing 指南精编译](../sources/teamai-guide-sharing-digest.md) · [Reference 配置参考精编译](../sources/teamai-guide-reference-digest.md)
 - 工程模式：[多工具投递路径与 Hook 等待边界](../patterns/multi-tool-delivery-and-hook-boundaries.md) · [锁文件、诊断修复与安全卸载排坑](../patterns/lock-uninstall-and-troubleshooting.md)
 - 顶层综合：[TeamAI 组织提效量化与多角色基线建立指南](../synthesis/teamai-effectiveness-measurement-and-baseline.md) · [TeamAI 权限治理与安全边界](../synthesis/teamai-permissions-and-security-boundaries.md)
 
