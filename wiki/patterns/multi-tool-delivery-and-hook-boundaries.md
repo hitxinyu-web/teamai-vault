@@ -3,7 +3,7 @@ title: "多工具投递路径、Hook 等待预算与常见边界"
 type: pattern
 description: "跨 Claude Code、Codex、Cursor、Antigravity 等多工具落地 teamai-cli 时的配置投递、Hook 性能预算、worktree 交付与规则差异速查。"
 created: "2026-12-16"
-updated: "2026-12-16"
+updated: "2026-12-17"
 tags:
   - tool/teamai-cli
   - pattern/operations
@@ -20,7 +20,10 @@ sources:
   - id: teamai-agents-md
     resource: "/raw/teamai-AGENTS.md"
     title: "TeamAI CLI AGENTS.md"
-generated: { by: "knowledge-compiler/antigravity", at: "2026-12-16T06:15:00Z" }
+  - id: teamai-windows
+    resource: "/raw/teamai-guide-windows.md"
+    title: "TeamAI Windows Hooks Guide (zh-CN)"
+generated: { by: "knowledge-compiler/antigravity", at: "2026-12-17T04:35:00Z" }
 aliases: []
 x-kc-complements:
   - "/wiki/entities/teamai-agent-ecosystem.md"
@@ -48,6 +51,7 @@ x-kc-complements:
 | **工作区同时初始化了父目录和子仓，某 skill 未更新** | 两个子仓提供同名不同内容条目，父 Workspace 将其 **held（暂缓）** | 在团队仓库统一内容或重命名；进入单个子仓仍生效各自版本 |
 | **非-self Workspace 的内置 hooks 出现在 `~/`** | 为让 `hook-dispatch` 按 `cwd` 门控路由，内置 hooks 统一注入 HOME | 属正常设计；卸载前若无其他安装需执行 `teamai hooks remove` |
 | **Codex 截断了团队 Hook 注入的上下文** | Codex 默认截断阈值 2,500 token | 在 `hooks/hooks.yaml` 对应条目设置 `additionalContextLimit: 0`（或更高值），用 `teamai doctor` 检查 |
+| **Windows 钩子不触发 / 落入 WSL 或 `pull` 长路径失败** | 缺 Git for Windows 时裸 `bash` 触发 WSL 启动器；`TEAMAI_HOOK_DIR` 含空格未加引号；刷新先检出全仓再按角色过滤 | 安装 Git for Windows 后运行 `teamai hooks inject` 并用 `git\bin\bash.exe` 实测；脚本对 `"${TEAMAI_HOOK_DIR}/..."` 加引号；确认 git 未写死 `core.longpaths=false`[^teamai-windows] |
 
 ## 预防不变量
 1. **以 `teamai doctor` 为唯一现场诊断入口**：排查工具主目录、`claudemd/` vs `agentsmd/` 冲突、`additionalContextLimit` 与被排除的 Workspace 子项均先跑 `teamai doctor`。[^teamai-distribution]
@@ -59,7 +63,9 @@ x-kc-complements:
 - 实体档案：[TeamAI 多工具适配生态](../entities/teamai-agent-ecosystem.md)
 - 核心概念：[分层分发、作用域与版本固定](../concepts/layered-distribution-and-scopes.md)
 - 姐妹模式：[锁文件、诊断修复与安全卸载排坑](lock-uninstall-and-troubleshooting.md)
+- 源摘要：[Windows 钩子与长路径指南精编译](../sources/teamai-guide-windows-digest.md)
 
 [^teamai-tool-support]: TeamAI Tool Support Matrix (`raw/teamai-guide-tool-support.md`).
 [^teamai-distribution]: TeamAI Distribution Guide (`raw/teamai-guide-distribution.md`).
 [^teamai-agents-md]: TeamAI CLI `AGENTS.md` (`raw/teamai-AGENTS.md`).
+[^teamai-windows]: TeamAI Windows Hooks Guide (`raw/teamai-guide-windows.md`).

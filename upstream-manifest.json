@@ -1,6 +1,6 @@
 {
   "manifest_version": "1.1",
-  "synced_at": "2026-12-17T03:50:00Z",
+  "synced_at": "2026-12-17T04:35:00Z",
   "upstreams": {
     "teamai": {
       "repo": "https://github.com/Tencent/teamai-cli.git",
@@ -22,12 +22,10 @@
       "docs/guide/zh-CN/diagnostics.md",
       "docs/guide/zh-CN/http-contract.md",
       "docs/guide/zh-CN/member-guide.md",
-      "docs/guide/zh-CN/providers.md",
       "docs/guide/zh-CN/runtime-paseo.md",
       "docs/guide/zh-CN/runtime-t3.md",
       "docs/guide/zh-CN/skill.md",
-      "docs/guide/zh-CN/team-culture.md",
-      "docs/guide/zh-CN/windows.md"
+      "docs/guide/zh-CN/team-culture.md"
     ]
   },
   "files": [
@@ -174,6 +172,18 @@
       "upstream_path": "docs/guide/zh-CN/reference.md",
       "local_path": "raw/teamai-guide-reference.md",
       "sha256": "f99c7bbc62221c6bdffad3e6921faa1901d9fd25d411589e5947c7eb201bb861"
+    },
+    {
+      "upstream": "teamai",
+      "upstream_path": "docs/guide/zh-CN/providers.md",
+      "local_path": "raw/teamai-guide-providers.md",
+      "sha256": "a05c6ae894d0819c9e17eda74b09946a6720175f1c3bab1eb280806da869d36b"
+    },
+    {
+      "upstream": "teamai",
+      "upstream_path": "docs/guide/zh-CN/windows.md",
+      "local_path": "raw/teamai-guide-windows.md",
+      "sha256": "0f2941bb70aed1eb785984c9b225394b84435a6d763355f88f52ce527ada63d5"
     }
   ]
 }

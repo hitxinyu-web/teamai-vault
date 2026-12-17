@@ -23,7 +23,7 @@ sources:
   - id: teamai-scorers
     resource: "/raw/teamai-guide-scorers.md"
     title: "TeamAI Scorers Guide (zh-CN)"
-generated: { by: "knowledge-compiler/antigravity", at: "2026-12-17T03:15:00Z" }
+generated: { by: "knowledge-compiler/antigravity", at: "2026-12-17T04:35:00Z" }
 aliases: []
 x-kc-complements:
   - "/wiki/patterns/multi-tool-delivery-and-hook-boundaries.md"
@@ -65,7 +65,7 @@ x-kc-complements:
 ## 关联知识节点
 
 - 姐妹模式：[多工具投递路径与 Hook 等待边界](multi-tool-delivery-and-hook-boundaries.md)
-- 源摘要：[Dashboard 指南精编译](../sources/teamai-guide-dashboard-digest.md) · [Scorers 指南精编译](../sources/teamai-guide-scorers-digest.md)
+- 源摘要：[Dashboard 指南精编译](../sources/teamai-guide-dashboard-digest.md) · [Scorers 指南精编译](../sources/teamai-guide-scorers-digest.md) · [Git Providers 平台适配指南精编译](../sources/teamai-guide-providers-digest.md) · [Windows 钩子与长路径指南精编译](../sources/teamai-guide-windows-digest.md)
 - 核心概念：[步骤运行时协议 v1](../concepts/step-runtime-protocol.md) · [分层分发、作用域与版本固定](../concepts/layered-distribution-and-scopes.md)
 
 [^teamai-faq]: TeamAI FAQ & Uninstall Guide (`raw/teamai-guide-faq.md`).

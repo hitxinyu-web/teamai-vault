@@ -3,7 +3,7 @@ title: "Tencent teamai-cli (v0.22.0)"
 type: entity
 description: "腾讯开源（MIT）的 Git 驱动团队 AI 基础设施 CLI：通过单一 Git 仓库统一分发多工具 Agent 资源、沉淀团队记忆并驱动自改进闭环。"
 created: "2026-12-16"
-updated: "2026-12-16"
+updated: "2026-12-17"
 tags:
   - tool/teamai-cli
   - category/ai-infrastructure
@@ -20,7 +20,7 @@ sources:
   - id: teamai-overview
     resource: "/raw/teamai-product-overview.md"
     title: "TeamAI Product Overview (zh-CN)"
-generated: { by: "knowledge-compiler/antigravity", at: "2026-12-16T06:15:00Z" }
+generated: { by: "knowledge-compiler/antigravity", at: "2026-12-17T04:35:00Z" }
 aliases:
   - "teamai-cli"
   - "TeamAI"
@@ -55,7 +55,7 @@ x-kc-complements:
 
 ## 关联知识节点
 
-- 源摘要：[TeamAI CLI README、产品概览与 package.json 摘要](../sources/teamai-readme-and-overview.md) · [TeamAI CLI 工程契约与架构红线摘要 (AGENTS.md)](../sources/teamai-engineering-contract.md)
+- 源摘要：[TeamAI CLI README、产品概览与 package.json 摘要](../sources/teamai-readme-and-overview.md) · [TeamAI CLI 工程契约与架构红线摘要 (AGENTS.md)](../sources/teamai-engineering-contract.md) · [Git Providers 平台适配指南精编译](../sources/teamai-guide-providers-digest.md) · [Windows 钩子与长路径指南精编译](../sources/teamai-guide-windows-digest.md)
 - 兄弟实体：[TeamAI 多工具适配生态](teamai-agent-ecosystem.md)
 - 核心架构：[TeamAI 三层能力体系与双通道流转](../concepts/three-layer-teamai-architecture.md) · [分层分发、作用域与版本固定](../concepts/layered-distribution-and-scopes.md)
 - 顶层综合：[TeamAI 架构全景综合与开放论题审计](../synthesis/teamai-architecture-synthesis.md)
