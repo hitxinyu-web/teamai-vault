@@ -36,7 +36,7 @@ sources:
   - id: design-team-intelligence
     resource: "/raw/teamai-design-team-intelligence-platform.md"
     title: "Team Intelligence Platform Design"
-generated: { by: "knowledge-compiler/antigravity", at: "2026-12-17T03:15:00Z" }
+generated: { by: "knowledge-compiler/antigravity", at: "2026-12-17T03:22:00Z" }
 aliases:
   - "TeamAI Effectiveness & Baseline Guide"
 x-kc-extends:
@@ -256,6 +256,45 @@ Judge the PRD artifact against ${TEAMAI_SCORER_DIR}/rubric.md and ${TEAMAI_SCORE
 | **TeamAI Benchmark** | 团队知识与 Harness 的受控增益验证（L2） | 研/测各先构建 **10–15 个代表性基准任务**作探索性实验，**每月**运行一次固定基准集（若出现 `not separated` 按 §4 补足样本或 `repetitions`[^teamai-benchmarks]） |
 
 > **诚实前置核验边界**：上述 Top 3 排序与口径基于通用业务价值和实施成本推导，正式纳入组织试点前，必须结合实际团队的工单流转字段、PR Review 流程噪音以及缺陷库归因完整性完成实测核验。
+
+### 8. 首轮试点工程护栏与契约落地补遗（4 篇精编译 × §7 交叉碰撞）
+
+> **本节说明**：本节内容来自对四篇逐篇精编译源摘要（[Benchmarks 指南精编译](../sources/teamai-guide-benchmarks-digest.md)、[Scorers 指南精编译](../sources/teamai-guide-scorers-digest.md)、[Dashboard 指南精编译](../sources/teamai-guide-dashboard-digest.md)、[Reporting 指南精编译](../sources/teamai-guide-reporting-digest.md)）与 **§7 首轮试点最小化指标包：研发 / 测试 Top 3 对称三维模型（MVP Pilot）** 的交叉碰撞，旨在将 §7 的业务指标包对齐到 `teamai-cli` 底层工程契约，提前封堵首轮试点中最易导致数据失效或口径失真的隐藏雷区。
+
+#### 8.1 测试 03 / 研发 03 的原生落地契约与研发 02 减噪杠杆
+
+- **测试 03（受控缺陷检出率增益）的原生基准构造**：
+  - 直接采用任务 YAML 的 **`check.add` 对象形态（`{ from, to }`）+ `check.protect`** 即可构造已知/人工注入缺陷基准集：**无需 `solutionCommit`**，将检验脚本存放在套件目录，直到 check 阶段才按字节写入（保留可执行位），并由 `check.protect` 在校验前还原受保护路径防止 Agent 篡改测试代码。[^teamai-benchmarks]
+  - **2 条必守工程红线**：① `setup` 在写入 `check.add` **之后**执行，`setup` 命令严禁包含 `git clean -fdx`（否则会直接删掉刚注入的检验脚本）；② `check.protect` 严禁包含 `setup` 构建目录、Git LFS / `eol=crlf` 文件或子模块（字节不一致会直接报错中止）。[^teamai-benchmarks]
+- **误报率约束与成本性价比边界**：
+  - 通过混合任务（`check` + `successCriteria`）搭配 `calibration: { rate: 10~20 }` 与覆写第 3 个内置默认评分器 **`scorers/teamai-correctness.md`**（自定义命中真缺陷 / 误报 / 漏报等多级标签，超过 2 个标签时 Arm 表自动多出 `Mean correctness score` 列）来约束误报率；一旦假阳性 95% 区间严格 `> 0`，Dashboard 会自动将校准面板置顶告警。[^teamai-benchmarks][^teamai-dashboard]
+  - `Cost per passed trial` 的 `dominates`/`dominated` **仅看点估计、不证明相当**（首期 10–15 题小样本下 0 pp 差值的 95% 区间可能宽达 ±30 pp），且任一 pass 缺少成本即令整条 trial 标为 `incomplete`、不打 `dominates` 标记。[^teamai-benchmarks]
+- **研发 02（PR Review 首轮通过率）的上游减噪杠杆**：
+  - 可在交付 PR 的工作流步骤上开启 **`deliver: pr` 三阶段预判（`check` → `ci` → `protected`）**，以零 LLM token 成本提前拦截单测、CI 与受保护路径失败，从源头减少进入人工 Review 的低级返工。[^teamai-scorers]
+
+#### 8.2 月度固定基准集防失效的 4 道工程护栏（针对 §7.2 / §7.4）
+
+1. **严禁本机跑正式基准（防泄题）**：本机运行 Benchmark 时主目录保持原样（不剥离登录态与 MCP），且本机团队检出及 trial 旁安装副本包含 `benchmarks/` 与 check 文件——能搜索本机的 Agent **可能直接找到答案导致泄题**。月度固定基准必须跑在隔离 CI Runner（`--sandbox` + `strict: true`，精确扣留 8 个凭据变量）。[^teamai-benchmarks]
+2. **核查 `unenforced` 预算与本地工具支持面**：`trial.budget.tokens` 在 **Codex（结束才报）和 CodeBuddy（运行时不计数）上均为 `unenforced: ['budget']`**，`trial.max_turns` 仅传给 Claude，且本地驱动在 trial 上当前支持 `claude`、`codex`、`opencode`。月度复盘须核查 Arm 表的 **`Deviations` 与 `Not verified` 列**，避免误以为预算约束已生效。[^teamai-benchmarks]
+3. **防跨月断配与自评偏差**：只要修改任务文件或任务级 `scorers`（改变 `sourceHash`），或变动评判器 `rubric` / `tool` / `model` / `effort` / `batched` 任一项，`--fail-on-regression` 与 Dashboard 对比页即会**排除配对甚至退化为 `no_comparable`（0 对可比）**；部分 `--task`/`--arm` 运行不会顶替 Dashboard 的 `当前` 版本；多工具横评应给评分器指定非参评 `tool` 规避自评提醒。[^teamai-benchmarks][^teamai-dashboard]
+4. **退出码 `0` 与并行度陷阱**：**`teamai benchmark run` 即使全部 trial 失败、只要 check 正常运行仍退出 `0`**，因此 CI 门禁不能只看退出码 `0`，必须加 `--fail-on-regression` 或解析 `done.json`（`data.done.outputs.table`）；调高 `parallel` 时须同步设置本机 `workflows.max_parallel`，且不同 `parallel` 的运行因限流与资源竞争不可直接横向对比耗时。[^teamai-benchmarks]
+
+#### 8.3 为 §7.3「8 项诊断指标」补齐底层采集实证
+
+| `§7.3` 已降级指标 | 4 篇精编译揭示的底层采集实证（为什么不仅业务易异化，采集口径也不宜作核心 KPI） |
+| :--- | :--- |
+| **Skill 调用次数** | 改进中心中的次数为**全时累计**而非 7/30/90 天窗口值，且 macOS/Linux 上非原生 turn-ID 工具存在后台 prompt hook 竞态可能**静默漏计首轮调用**[^teamai-dashboard]；调用识别跨 4 类文法且仅计已安装技能[^teamai-reporting] |
+| **Recall 采纳率** | `teamai-adoption` 只读取 `recalled/<hash>.md` **前 1,200 字符**，且锁竞争写入的延迟 recall 日志会在 **30 天后过期**——底层采集本身存在截断与过期误差[^teamai-scorers] |
+| **Token 消耗量** | Dashboard 团队窗口**仅含 Prompt tokens（不含 output）**、`agy` 不报模型名仅计 token、企业网关未配 `modelAliases` 显式标 unpriced 且历史价格冻结——仅适合作 `Cost per passed trial` 分母观察[^teamai-dashboard] |
+| **人工干预次数** | Cursor Stop-hook 会排除配额与模型错误且重复触发幂等，团队自定义 `correctionKeywords` 须等下次 `pull` 后对新输入生效——跨工具原始计数口径天然难以拉齐[^teamai-dashboard] |
+
+#### 8.4 首轮启动前 5 条必查清单与跨面板口径对齐（衔接 §4 / §5 / §7.4）
+
+1. **双边关闭 `unattended` 默认值**：`sessions.unattended` 默认值为 **`auto`**（与 `attended: off` 不对称）。首期若只跑 Benchmark 而暂不开启无人值守自动会话评判与上传，必须在 `teamai.yaml`（`sessions.publish.unattended: off`）和 `scorers/scoring.yaml`（`sessions.unattended: off`）**两边同时关闭**。[^teamai-scorers]
+2. **10–15 题低痛构造与无 `init` 验题**：用 `teamai-sessions-to-tasks` 从历史会话构造种子任务时，需提前规避 8 种 `leftOut` 排除条件（如起止含未提交修改、未产生新 commit；注意从会话贡献过 learning 不会被排除）；使用 `teamai benchmark try <task.yaml>` 验题**无需 `teamai init`**。[^teamai-benchmarks]
+3. **避开多命名空间 `batch` 死锁、旧 CLI 与临时 Runner 丢数**：同时挂载多角色命名空间（如 `dev` + `qa`）时，若 `scorers/<ns>/scoring.yaml` 配了冲突的 **`batch` 布尔值**，会直接导致成员收不到任何评判任务；启用 `scoring.sessions` 前须升级本机（含 driver 内置）旧版 `teamai` CLI 防抢租约删 rubric；CI 临时容器销毁前必须执行 `teamai score --drain`（非无人值守 shell 须加 `TEAMAI_MODE=unattended`）。[^teamai-scorers]
+4. **Rubric 迭代配对保留与空跑验证**：仅修改提示词或标签 `description` **不会破坏已有人工标签配对**（可直接校验新版 Rubric 的 Judge-Human 一致率），修改标签 `value` 或 `passingScore`/分值则必须重标；`teamai-routing` 修改某个 skill 的 `description` 不换 rubric 哈希；新写评分器可用 `teamai score --scorer ./path.md`（`teamai-try-scorer` 自动附带 `control: true` 空跑对照）防止“空跑也判通过”。[^teamai-scorers]
+5. **轻量 API 与跨面板口径对齐**：免建平台可用脚本直读 `GET /api/tokens?days=30`、`/api/workspaces`、`/api/tokens/team?days=30&workspace=<id>`，但必须显式对齐三类口径差异——`Token 与费用`（UTC 窗口 + 团队视图不含 output）vs. `本地评分健康`（本地日期 + 排除失败评审）vs. `Session Outcomes`（PR 归因存在 `6h` `idle` 滞后 + 同时产出 PR 与 learning 计入两行不可相加）。[^teamai-dashboard][^teamai-reporting]
 
 ## 开放论题验证
 
